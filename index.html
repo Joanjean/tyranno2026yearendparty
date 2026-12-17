@@ -29,7 +29,7 @@
                             yellow: '#FFE082',
                             yellowLight: '#FFF9E5',
                             lavender: '#C9B8FF',
-                            lavenderLight: '#F3F0FF',
+                            lavenderㅇight: '#F3F0FF',
                             sky: '#8AD0FF',
                             skyLight: '#ECF7FF',
                             green: '#1B4332',
@@ -247,7 +247,7 @@
                         <div class="washi-tape washi-lav"></div>
                         <h2 class="font-jua text-lg text-dino-brown">🤫 비밀 투표 진행 중!</h2>
                         <p class="text-[11px] text-dino-brown/75">
-                            내 마음속 포지션별 MVP와 풋살 성장왕을 뽑아주세요!<br>
+                            내 마음속 포지션별 MVP와 성장왕을 뽑아주세요!<br>
                             <strong>득표수와 1위는 발표 버튼을 누르기 전까지 비밀이에요.</strong>
                         </p>
                     </div>
@@ -266,6 +266,26 @@
 
                 <!-- [서브 탭 2] 수상자 발표 (NEXT로 한 칸씩 역순 공개) -->
                 <div id="awards-panel-announce" class="hidden space-y-4">
+                    <!-- 투표 마감 전 대기 화면 (기대감 고조) -->
+                    <div id="announceLockedScreen" class="sticker-card bg-white rounded-3xl p-8 text-center space-y-4 mt-2 animate-pop">
+                        <div class="text-5xl animate-bounce">🥁🎁✨</div>
+                        <div class="space-y-1.5">
+                            <h3 class="font-jua text-2xl text-dino-brown">누가누가 상을 받았을까용?!</h3>
+                            <p class="text-xs text-dino-brown/70 leading-relaxed">
+                                두근두근 2026 FC 티라노 연말 어워즈!<br>
+                                <strong>투표가 마감되면 수상자 발표가 시작됩니다.</strong>
+                            </p>
+                        </div>
+                        <div class="bg-dino-yellowLight/80 rounded-2xl p-3 border border-dino-brown/15">
+                            <p class="font-jua text-xs text-dino-brown/80">⏳ 아직 비밀 투표 진행 중이에요!</p>
+                        </div>
+                        <button type="button" onclick="openRevealPasswordModal()" class="btn-jelly w-full bg-dino-coral hover:bg-[#ff7883] text-white font-jua text-sm py-3 rounded-2xl border-b-4 border-[#d9626c]">
+                            🔒 투표 마감 & 수상자 발표 열기
+                        </button>
+                    </div>
+
+                    <!-- 투표 마감 후 실제 발표 컨트롤 & 카드 영역 -->
+                    <div id="announceUnlockedContent" class="hidden space-y-4">
                     <!-- 발표 컨트롤 바 -->
                     <div class="sticker-card bg-white rounded-3xl p-4 flex flex-col gap-3">
                         <div class="flex items-center justify-between">
@@ -358,12 +378,12 @@
                             </div>
                         </div>
 
-                        <!-- [Step 4] 두근두근 풋살 발전왕 (비밀 입력 + 선물상자) -->
+                        <!-- [Step 4] 코치님이 뽑은 풋살 발전왕 (비밀 입력 + 선물상자) -->
                         <div id="announce-step-4" style="order: -4;" class="hidden bg-dino-skyLight rounded-3xl p-5 border-2 border-dino-brown/15 shadow-sm relative mt-2 animate-pop">
                             <div class="washi-tape washi-sky"></div>
                             <div class="text-center mb-3">
                                 <span class="bg-white text-dino-brown font-jua text-xs px-3 py-1 rounded-full border border-dino-brown/15">부문 4</span>
-                                <h3 class="font-jua text-xl text-dino-brown mt-1.5">🚀 풋살 발전왕</h3>
+                                <h3 class="font-jua text-xl text-dino-brown mt-1.5">🚀 코치님이 뽑은 발전왕</h3>
                                 <p class="text-[11px] text-dino-brown/70">선물 상자를 터치해서 수상자를 공개하세요!</p>
                             </div>
 
@@ -429,6 +449,7 @@
                             </button>
                         </div>
 
+                    </div>
                     </div>
                 </div>
             </section>
@@ -559,7 +580,7 @@
                     </button>
 
                     <div id="eggResultBox" class="bg-dino-cream rounded-2xl p-4 border-2 border-dashed border-dino-brown/20 min-h-[84px] flex items-center justify-center">
-                        <p id="eggTopicText" class="font-jua text-base text-dino-brown leading-snug">알을 눌러서 오늘의 미션을 확인하세요!</p>
+                        <p id="eggTopicText" class="font-jua text-base text-dino-brown leading-snug">알을 눌러서 토크 보따리를 열어보세요!</p>
                     </div>
 
                     <button type="button" onclick="crackEgg()" class="btn-jelly w-full bg-dino-yellow hover:bg-[#f7d56e] text-dino-brown font-jua text-sm py-3 rounded-2xl border-b-4 border-[#d4b24c]">
@@ -631,6 +652,26 @@
         </div>
     </div>
 
+    <!-- 투표 마감 비밀번호 모달 -->
+    <div id="revealPasswordModal" onclick="closeRevealPasswordModal(event)" class="hidden fixed inset-0 z-50 bg-dino-brown/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="w-full max-w-[340px] bg-white rounded-3xl p-6 border-2 border-dino-brown/20 shadow-xl relative animate-pop space-y-4 text-center">
+            <div class="text-4xl">🔒🎉</div>
+            <div class="space-y-1">
+                <h3 class="font-jua text-xl text-dino-brown">비밀번호를 입력해주세요</h3>
+                <p class="text-xs text-dino-brown/70">투표를 마감하고 수상자 발표 화면을 엽니다!</p>
+            </div>
+            <input id="revealPasswordInput" type="password" inputmode="numeric" maxlength="10" placeholder="비밀번호 4자리" onkeydown="if(event.key==='Enter') confirmRevealPassword()" class="w-full bg-dino-cream border-2 border-dino-brown/20 rounded-2xl px-4 py-3 text-center font-jua text-lg tracking-widest text-dino-brown outline-none focus:border-dino-coral">
+            <div class="flex flex-col gap-2 pt-1">
+                <button type="button" onclick="confirmRevealPassword()" class="btn-jelly w-full bg-dino-coral hover:bg-[#ff7883] text-white font-jua text-sm py-3 rounded-2xl border-b-4 border-[#d9626c]">
+                    확인 & 수상자 발표 시작! ▶
+                </button>
+                <button type="button" onclick="closeRevealPasswordModal()" class="btn-chip w-full bg-dino-cream hover:bg-dino-yellowLight text-dino-brown font-jua text-xs py-2.5 rounded-2xl border border-dino-brown/15">
+                    취소
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- 토스트 알림 -->
     <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[100] bg-dino-brown text-white font-jua text-xs px-4 py-2.5 rounded-full shadow-xl flex items-center gap-1.5 whitespace-nowrap">
         <span id="toastIcon">✨</span>
@@ -645,7 +686,7 @@
         const STORAGE_AWARDS_KEY = 'tyranno_awards_2026_v3';
         const STORAGE_EMBLEM_KEY = 'tyranno_emblem_2026';
 
-        const BADGES = ['베스트 킥 ⚽', '든든한 수비 🛡️', '분위기 메이커 🎉', '성장왕 🚀', '언제나 고마워 💖', '열정 만땅 🔥'];
+        const BADGES = ['최고의 킥 ⚽', '든든한 수비 🛡️', '분위기 메이커 🎉', '성장왕 🚀', '언제나 고마워 💖', '열정 만땅 🔥'];
         const STAMPS = ['🦖', '⚽', '🎄', '💖', '🏆', '✨'];
         const NOTE_COLORS = [
             { id: 'yellow', bg: 'bg-dino-yellowLight', tape: '' },
@@ -665,9 +706,13 @@
         const EGG_TOPICS = [
             '올해 FC 티라노에서 가장 기억에 남는 골이나 선방은? ⚽',
             '옆자리에 앉은 팀원에게 오늘 꼭 해주고 싶은 칭찬 1가지! 💖',
+            '2027 보여줄게 완전히 달라진 나, 새해 결심이 있다면? ✨',
             '올해 내 풋살 실력에서 가장 많이 늘었다고 생각하는 부분은? 🚀',
+            '새 해 우리 팀이 대회에서 우승한다면 어떨 거 같아? 🏆',
             '내년 티라노에서 꼭 이루고 싶은 개인 목표는? ✨',
+            '2027 티라노 최고의 기대주는? ⚡',
             '올해 경기 중 가장 웃겼던 해프닝 하나만 풀어주세요! 😂',
+            '망한 경기 망한 사진 망한 사랑 망한 티라노사랑 한풀이 🦖',
             '오늘 송년회가 끝난 뒤 함께 2차 가고 싶은 사람 지목! 🍻',
             '신혜리·장해든·윤혜민에게 전하는 따뜻한 한마디! 💌'
         ];
@@ -932,6 +977,36 @@
         };
 
         window.revealVoteResults = function() {
+            openRevealPasswordModal();
+        };
+
+        window.openRevealPasswordModal = function() {
+            if (awardsState.votesRevealed) {
+                switchAwardsSubTab('announce');
+                updateAnnounceVisibility();
+                return;
+            }
+            const input = document.getElementById('revealPasswordInput');
+            if (input) input.value = '';
+            document.getElementById('revealPasswordModal').classList.remove('hidden');
+            setTimeout(() => { if (input) input.focus(); }, 100);
+        };
+
+        window.closeRevealPasswordModal = function(event) {
+            if (!event || event.target.id === 'revealPasswordModal') {
+                document.getElementById('revealPasswordModal').classList.add('hidden');
+            }
+        };
+
+        window.confirmRevealPassword = function() {
+            const input = document.getElementById('revealPasswordInput');
+            const pw = input ? input.value.trim() : '';
+            if (pw !== '1224') {
+                showToast('비밀번호가 틀렸어요! 다시 확인해주세요.', '🔒');
+                if (input) { input.value = ''; input.focus(); }
+                return;
+            }
+            closeRevealPasswordModal();
             awardsState.votesRevealed = true;
             if (awardsState.announceStep < 1) awardsState.announceStep = 1;
             saveAwardsState();
@@ -939,7 +1014,7 @@
             updateAnnounceVisibility();
             switchAwardsSubTab('announce');
             launchConfetti();
-            showToast('회원 투표 결과가 공개되었습니다! 🎉', '🏆');
+            showToast('투표 마감! 수상자 발표가 시작되었습니다! 🎉', '🏆');
         };
 
         window.resetAllVotes = function() {
@@ -989,6 +1064,15 @@
         }
 
         function updateAnnounceVisibility() {
+            const isRevealed = Boolean(awardsState.votesRevealed);
+            const lockedScreen = document.getElementById('announceLockedScreen');
+            const unlockedContent = document.getElementById('announceUnlockedContent');
+            if (lockedScreen && unlockedContent) {
+                lockedScreen.classList.toggle('hidden', isRevealed);
+                unlockedContent.classList.toggle('hidden', !isRevealed);
+            }
+            if (!isRevealed) return;
+
             const step = Number(awardsState.announceStep) || 0;
             document.getElementById('announceProgressBadge').textContent = `${step} / 5 공개됨`;
             document.getElementById('announceEmptyNotice').classList.toggle('hidden', step > 0);
@@ -1334,7 +1418,7 @@
             });
             text += `- 신인상: 정승진, 이소연 (박수 ${awardsState.claps.rookie || 0}회)\n`;
             text += `- 출석왕 TOP 3: ${awardsState.attendanceTop3.map(a => `${a.rank}위 ${a.name}(${a.count}회)`).join(' / ')}\n`;
-            text += `- 풋살 발전왕: ${awardsState.devWinnerName || '(미입력)'}\n`;
+            text += `- 승태코치님 PICK 발전왕: ${awardsState.devWinnerName || '(미입력)'}\n`;
             text += `- 슬픈이별왕: 신혜리, 장해든, 윤혜민 (가지마요 ${awardsState.claps.farewellCry || 0} / 응원해요 ${awardsState.claps.farewellCheer || 0})\n\n`;
             text += `💌 [2. 티라노 롤링페이퍼 (총 ${notes.length}개)]\n--------------------------------------------\n\n`;
             notes.forEach((n, i) => {
