@@ -1089,11 +1089,6 @@
                 const map = (awardsState.votes && awardsState.votes[cat.key]) || {};
                 const entries = Object.entries(map);
                 const total = entries.reduce((sum, [, c]) => sum + Number(c), 0);
-                const buttonsHtml = entries.map(([name]) => `
-                    <button type="button" onclick="castVote('${cat.key}', decodeURIComponent('${encodeURIComponent(name)}'))" class="btn-chip bg-dino-cream hover:bg-dino-yellowLight border border-dino-brown/20 rounded-xl px-3 py-1.5 font-jua text-xs text-dino-brown">
-                        ${escapeHtml(name)} <span class="text-dino-coral">+1</span>
-                    </button>
-                `).join('');
 
                 return `
                     <div class="bg-white rounded-3xl p-4 border-2 border-dino-brown/15 shadow-xs space-y-2.5">
@@ -1109,7 +1104,7 @@
                                 투표
                             </button>
                         </div>
-                        ${buttonsHtml ? `<div class="flex flex-wrap gap-1.5 pt-1">${buttonsHtml}</div>` : '<p class="text-[11px] text-dino-brown/50">첫 번째 후보를 추천해 투표해보세요!</p>'}
+                        <p class="text-[11px] text-dino-brown/50">후보 이름과 득표수는 발표 전까지 완전 비밀이에요! 🤫</p>
                     </div>
                 `;
             }).join('');
