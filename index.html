@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>티라노 마음 나누기 | 2026 FC 티라노 송년회</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Firebase Compat SDK (단일 index.html 실시간 동기화용) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <!-- 뽀짝한 한글 폰트 (Jua + Gowun Dodum) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +32,7 @@
                             yellow: '#FFE082',
                             yellowLight: '#FFF9E5',
                             lavender: '#C9B8FF',
-                            lavenderㅇight: '#F3F0FF',
+                            lavenderLight: '#F3F0FF',
                             sky: '#8AD0FF',
                             skyLight: '#ECF7FF',
                             green: '#1B4332',
@@ -66,13 +69,6 @@
         }
         .holiday-twinkle {
             animation: softTwinkle 2.8s ease-in-out infinite;
-        }
-        /* 모바일 앱 프레임 */
-        .app-shell {
-            background-color: #FFFDF7;
-            background-image: radial-gradient(#F3E5D0 1.4px, transparent 1.4px);
-            background-size: 18px 18px;
-            box-shadow: 0 18px 50px rgba(74, 59, 50, 0.14);
         }
         /* 마스킹 테이프 장식 (도톰한 파스텔 스티커 감성) */
         .washi-tape {
@@ -203,7 +199,7 @@
                     <circle cx="102" cy="48" r="10" fill="#FFFDF7" stroke="#4A3B32" stroke-width="4"/>
                 </svg>
 
-                <!-- 앰블럼 고정 (src="" 안의 파일명만 깃허브 파일명으로 수정!) -->
+                <!-- 앰블럼 고정 -->
                 <div class="block w-full h-full rounded-full overflow-hidden border-[4px] border-dino-brown shadow-[0_5px_0_rgba(74,59,50,0.18)] bg-[#1B4332] relative">
                     <img id="emblemImg" src="1797469939956.png" alt="FC 티라노 앰블럼" onerror="handleEmblemError(this)" class="w-full h-full object-cover">
                     <div id="emblemFallback" class="hidden w-full h-full flex flex-col items-center justify-center text-[#F5F0DC] p-2">
@@ -219,8 +215,8 @@
                 2026 FC 티라노 연말 송년회 & 어워즈 ⚽🎄
             </p>
             <div class="inline-flex items-center gap-1.5 mt-2 bg-white/90 border border-dino-brown/15 rounded-full px-3 py-1">
-                <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span id="syncStatusText" class="text-[10px] font-jua text-dino-brown/70">2026 FC 티라노 연말 송년회</span>
+                <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span id="syncStatusText" class="text-[10px] font-jua text-dino-brown/70">실시간 연결 확인 중...</span>
             </div>
         </header>
 
@@ -680,6 +676,34 @@
 
     <script>
         // ==========================================
+        // Firebase 설정 & 실시간 동기화 경로
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyADjpGC4zyUEn0tKerhV5dGscuCNeCL6-g",
+            authDomain: "tyranno-2026-yep.firebaseapp.com",
+            databaseURL: "https://tyranno-2026-yep-default-rtdb.firebaseio.com",
+            projectId: "tyranno-2026-yep",
+            storageBucket: "tyranno-2026-yep.firebasestorage.app",
+            messagingSenderId: "683208160863",
+            appId: "1:683208160863:web:442e8c10ad098a95800dea",
+            measurementId: "G-D3F6Y45JNT"
+        };
+
+        let db = null;
+        let tyrannoRef = null;
+        let isApplyingRemote = false;
+
+        try {
+            if (!firebase.apps.length) {
+                firebase.initializeApp(firebaseConfig);
+            }
+            db = firebase.database();
+            tyrannoRef = db.ref("tyranno_2026");
+        } catch (err) {
+            console.error("Firebase 초기화 오류:", err);
+        }
+
+        // ==========================================
         // 상수 & 초기 데이터
         // ==========================================
         const STORAGE_NOTES_KEY = 'tyranno_notes_2026_v3';
@@ -746,6 +770,66 @@
             };
         }
 
+        function normalizeNotes(rawNotes) {
+            if (!rawNotes) return [];
+            const arr = Array.isArray(rawNotes) ? rawNotes : Object.values(rawNotes);
+            return arr.filter(Boolean).map((n, idx) => ({
+                id: n.id || ('note-' + idx),
+                recipient: n.recipient || 'FC 티라노 전체',
+                badge: n.badge || BADGES[0],
+                message: n.message || '',
+                sender: n.sender || '익명의 티라노',
+                stamp: n.stamp || '🦖',
+                colorId: n.colorId || 'yellow',
+                likes: Number(n.likes) || 0,
+                createdAt: Number(n.createdAt) || 0
+            })).sort((a, b) => b.createdAt - a.createdAt);
+        }
+
+        function normalizeAwards(rawAwards) {
+            const base = createInitialAwards();
+            if (!rawAwards || typeof rawAwards !== 'object') return base;
+
+            const mergedVotes = { fixo: {}, ala: {}, pivo: {}, goleiro: {}, growth: {} };
+            ['fixo', 'ala', 'pivo', 'goleiro', 'growth'].forEach(k => {
+                const src = rawAwards.votes && rawAwards.votes[k];
+                if (src && typeof src === 'object') {
+                    Object.entries(src).forEach(([name, cnt]) => {
+                        if (name) mergedVotes[k][name] = Number(cnt) || 0;
+                    });
+                }
+            });
+
+            const rawAtt = rawAwards.attendanceTop3;
+            const attList = Array.isArray(rawAtt)
+                ? rawAtt
+                : (rawAtt && typeof rawAtt === 'object' ? Object.values(rawAtt) : base.attendanceTop3);
+
+            const normalizedAtt = [1, 2, 3].map((r, i) => {
+                const found = attList.find(item => Number(item && item.rank) === r) || attList[i] || base.attendanceTop3[i];
+                return {
+                    rank: r,
+                    name: (found && found.name) ? String(found.name) : base.attendanceTop3[i].name,
+                    count: Number(found && found.count) || 0
+                };
+            });
+
+            const rawClaps = rawAwards.claps || {};
+
+            return {
+                votes: mergedVotes,
+                votesRevealed: Boolean(rawAwards.votesRevealed),
+                announceStep: Math.max(0, Math.min(5, Number(rawAwards.announceStep) || 0)),
+                attendanceTop3: normalizedAtt,
+                claps: {
+                    rookie: Number(rawClaps.rookie) || 0,
+                    farewellCry: Number(rawClaps.farewellCry) || 0,
+                    farewellCheer: Number(rawClaps.farewellCheer) || 0
+                },
+                devWinnerName: rawAwards.devWinnerName ? String(rawAwards.devWinnerName) : ''
+            };
+        }
+
         // 앱 상태
         let notes = [];
         let awardsState = createInitialAwards();
@@ -756,13 +840,85 @@
         let isCloudReady = false;
 
         // ==========================================
-        // 로컬 저장 / 불러오기
+        // 로컬 백업 + Firebase 실시간 동기화
         // ==========================================
-        function saveNotes() {
+        function writeLocalCache() {
             try { localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(notes)); } catch (e) {}
-        }
-        function saveAwardsState() {
             try { localStorage.setItem(STORAGE_AWARDS_KEY, JSON.stringify(awardsState)); } catch (e) {}
+        }
+
+        function syncToCloud() {
+            writeLocalCache();
+            if (isApplyingRemote || !tyrannoRef) return;
+
+            const payload = {
+                notes: notes,
+                awards: awardsState,
+                updatedAt: Date.now()
+            };
+
+            tyrannoRef.set(payload).then(() => {
+                setSyncBadge('live', '실시간 동기화 중');
+            }).catch((err) => {
+                console.error("Firebase 저장 실패:", err);
+                setSyncBadge('warn', 'DB 권한/연결 확인 필요');
+            });
+        }
+
+        function saveNotes() {
+            syncToCloud();
+        }
+
+        function saveAwardsState() {
+            syncToCloud();
+        }
+
+        function setSyncBadge(mode, text) {
+            const syncDot = document.getElementById('syncStatusDot');
+            const syncText = document.getElementById('syncStatusText');
+            if (syncDot) {
+                if (mode === 'live') syncDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                else if (mode === 'warn') syncDot.className = 'w-2 h-2 rounded-full bg-rose-500';
+                else syncDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+            }
+            if (syncText) syncText.textContent = text;
+        }
+
+        function startRealtimeListener() {
+            if (!tyrannoRef) {
+                setSyncBadge('warn', '오프라인 로컬 모드');
+                return;
+            }
+
+            setSyncBadge('connecting', '실시간 서버 연결 중...');
+
+            tyrannoRef.on("value", (snapshot) => {
+                const data = snapshot.val();
+                if (!data) {
+                    // DB가 비어 있을 때 현재 상태(또는 초기값) 업로드
+                    if (!notes.length) notes = [...DEFAULT_NOTES];
+                    isCloudReady = true;
+                    syncToCloud();
+                    return;
+                }
+
+                isCloudReady = true;
+                isApplyingRemote = true;
+                try {
+                    notes = normalizeNotes(data.notes);
+                    awardsState = normalizeAwards(data.awards);
+                    writeLocalCache();
+
+                    renderBoard();
+                    initAwardsUI();
+                    setSyncBadge('live', '실시간 동기화 중');
+                } finally {
+                    isApplyingRemote = false;
+                }
+            }, (err) => {
+                console.error("Firebase 구독 오류:", err);
+                setSyncBadge('warn', '실시간 연결 오류 (로컬 사용 중)');
+            });
         }
 
         function initApp() {
@@ -778,28 +934,23 @@
 
             try {
                 const savedNotes = localStorage.getItem(STORAGE_NOTES_KEY);
-                notes = savedNotes ? JSON.parse(savedNotes) : [...DEFAULT_NOTES];
+                notes = savedNotes ? normalizeNotes(JSON.parse(savedNotes)) : [...DEFAULT_NOTES];
             } catch (e) {
                 notes = [...DEFAULT_NOTES];
             }
 
             try {
                 const savedAwards = localStorage.getItem(STORAGE_AWARDS_KEY);
-                awardsState = savedAwards ? { ...createInitialAwards(), ...JSON.parse(savedAwards) } : createInitialAwards();
+                awardsState = savedAwards ? normalizeAwards(JSON.parse(savedAwards)) : createInitialAwards();
             } catch (e) {
                 awardsState = createInitialAwards();
             }
-
-            // 로컬/오프라인 모드 표시 (요소가 있을 때만 안전하게 업데이트)
-            const syncDot = document.getElementById('syncStatusDot');
-            const syncText = document.getElementById('syncStatusText');
-            if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-            if (syncText) syncText.textContent = '2026 FC 티라노 연말 송년회';
 
             renderFormSelectors();
             renderBoard();
             initAwardsUI();
             switchTab('awards');
+            startRealtimeListener();
         }
 
         // ==========================================
@@ -918,9 +1069,14 @@
 
             // 발전왕 입력창은 비밀 유지를 위해 절대 기존 이름을 띄우지 않음
             const devInput = document.getElementById('devWinnerInput');
-            devInput.value = '';
-            devInput.placeholder = awardsState.devWinnerName ? '비밀로 저장 완료! (수정 시 새로 입력)' : '발전왕 수상자 이름 입력';
-            document.getElementById('devWinnerNameDisplay').textContent = awardsState.devWinnerName || '아래에서 이름을 입력해주세요!';
+            if (devInput) {
+                devInput.value = '';
+                devInput.placeholder = awardsState.devWinnerName ? '비밀로 저장 완료! (수정 시 새로 입력)' : '발전왕 수상자 이름 입력';
+            }
+            const devDisplay = document.getElementById('devWinnerNameDisplay');
+            if (devDisplay) {
+                devDisplay.textContent = awardsState.devWinnerName || '아래에서 이름을 입력해주세요!';
+            }
         }
 
         function renderVoteCards() {
@@ -934,7 +1090,7 @@
                 const entries = Object.entries(map);
                 const total = entries.reduce((sum, [, c]) => sum + Number(c), 0);
                 const buttonsHtml = entries.map(([name]) => `
-                    <button type="button" onclick="castVote('${cat.key}', '${escapeHtml(name)}')" class="btn-chip bg-dino-cream hover:bg-dino-yellowLight border border-dino-brown/20 rounded-xl px-3 py-1.5 font-jua text-xs text-dino-brown">
+                    <button type="button" onclick="castVote('${cat.key}', decodeURIComponent('${encodeURIComponent(name)}'))" class="btn-chip bg-dino-cream hover:bg-dino-yellowLight border border-dino-brown/20 rounded-xl px-3 py-1.5 font-jua text-xs text-dino-brown">
                         ${escapeHtml(name)} <span class="text-dino-coral">+1</span>
                     </button>
                 `).join('');
@@ -1363,7 +1519,6 @@
             const spL = document.getElementById('eggSparkleL');
             const spR = document.getElementById('eggSparkleR');
 
-            // 1단계: 알로 돌아와서 금 가며 흔들리기
             crackedSvg.classList.add('hidden');
             closedSvg.classList.remove('hidden');
             crackLine.classList.remove('opacity-0');
@@ -1374,7 +1529,6 @@
             void btn.offsetWidth;
             btn.classList.add('animate-wobble');
 
-            // 2단계: 0.42초 뒤 아기 티라노가 쏙 튀어나오며 토크 주제 공개!
             clearTimeout(window._eggTimer);
             window._eggTimer = setTimeout(() => {
                 closedSvg.classList.add('hidden');
@@ -1447,8 +1601,7 @@
         window.executeFullReset = function() {
             notes = [];
             awardsState = createInitialAwards();
-            saveNotes();
-            saveAwardsState();
+            syncToCloud();
             document.getElementById('devRevealedCard').classList.add('hidden');
             document.getElementById('devBlindCard').classList.remove('hidden');
             renderBoard();
