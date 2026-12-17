@@ -251,11 +251,14 @@
                     <div id="voteCardsContainer" class="space-y-3"></div>
 
                     <div class="bg-white rounded-3xl p-4 border-2 border-dino-brown/15 text-center space-y-2">
+                        <button type="button" onclick="openMyVoteModal()" class="btn-chip w-full bg-dino-mintLight hover:bg-dino-mint text-[#1B4332] font-jua text-xs py-2.5 rounded-2xl border border-dino-brown/15">
+                            👀 내가 투표한 내역 확인하기
+                        </button>
                         <button type="button" onclick="revealVoteResults()" class="btn-jelly w-full bg-dino-coral hover:bg-[#ff7883] text-white font-jua text-sm py-3 rounded-2xl border-b-4 border-[#d9626c]">
                             📢 투표 마감 & 수상자 발표하기
                         </button>
-                        <button type="button" onclick="resetAllVotes()" class="text-[11px] text-dino-brown/50 underline hover:text-dino-coral pt-1">
-                            투표만 초기화하기
+                        <button type="button" onclick="openVoteResetModal()" class="text-[11px] text-dino-brown/50 underline hover:text-dino-coral pt-1">
+                            🔒 투표만 초기화하기 (운영진)
                         </button>
                     </div>
                 </div>
@@ -637,6 +640,7 @@
                     운영진 테스트 중 작성된 <strong>쪽지, 투표수, 발전왕 이름, 발표 진행 단계</strong>가 모두 처음 상태로 깨끗하게 초기화됩니다.
                 </p>
             </div>
+            <input id="fullResetPasswordInput" type="password" inputmode="numeric" maxlength="10" placeholder="운영진 비밀번호 4자리" onkeydown="if(event.key==='Enter') executeFullReset()" class="w-full bg-dino-cream border-2 border-dino-brown/20 rounded-2xl px-4 py-3 text-center font-jua text-lg tracking-widest text-dino-brown outline-none focus:border-dino-coral">
             <div class="flex flex-col gap-2 pt-1">
                 <button type="button" onclick="executeFullReset()" class="btn-jelly w-full bg-dino-coral hover:bg-[#ff7883] text-white font-jua text-sm py-3 rounded-2xl border-b-4 border-[#d9626c]">
                     네, 전체 초기화할게요! ↺
@@ -662,6 +666,41 @@
                     확인 & 수상자 발표 시작! ▶
                 </button>
                 <button type="button" onclick="closeRevealPasswordModal()" class="btn-chip w-full bg-dino-cream hover:bg-dino-yellowLight text-dino-brown font-jua text-xs py-2.5 rounded-2xl border border-dino-brown/15">
+                    취소
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 내 투표 확인 팝업 모달 -->
+    <div id="myVoteModal" onclick="closeMyVoteModal(event)" class="hidden fixed inset-0 z-50 bg-dino-brown/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="w-full max-w-[340px] bg-white rounded-3xl p-6 border-2 border-dino-brown/20 shadow-xl relative animate-pop space-y-4 text-center">
+            <div class="text-4xl">✅🗳️</div>
+            <div class="space-y-1">
+                <h3 class="font-jua text-xl text-dino-brown">이렇게 투표가 되었어요!</h3>
+                <p class="text-[11px] text-dino-brown/70">내 투표 내역은 <strong>내 기기에서만</strong> 비밀로 확인할 수 있어요 🤫</p>
+            </div>
+            <div id="myVoteSummaryList" class="space-y-2 text-left bg-dino-cream rounded-2xl p-3.5 border border-dino-brown/15"></div>
+            <button type="button" onclick="closeMyVoteModal()" class="btn-jelly w-full bg-dino-mint hover:bg-[#6bcab3] text-[#1B4332] font-jua text-sm py-3 rounded-2xl border-b-4 border-[#4da690]">
+                확인! 👍
+            </button>
+        </div>
+    </div>
+
+    <!-- 투표 초기화 비밀번호 확인 모달 -->
+    <div id="voteResetPasswordModal" onclick="closeVoteResetModal(event)" class="hidden fixed inset-0 z-50 bg-dino-brown/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="w-full max-w-[340px] bg-white rounded-3xl p-6 border-2 border-dino-brown/20 shadow-xl relative animate-pop space-y-4 text-center">
+            <div class="text-4xl">🔒⚠️</div>
+            <div class="space-y-1">
+                <h3 class="font-jua text-xl text-dino-brown">투표 초기화 비밀번호</h3>
+                <p class="text-xs text-dino-brown/70">모든 팀원의 투표 기록이 삭제됩니다.<br>운영진 비밀번호를 입력해주세요!</p>
+            </div>
+            <input id="voteResetPasswordInput" type="password" inputmode="numeric" maxlength="10" placeholder="비밀번호 4자리" onkeydown="if(event.key==='Enter') confirmVoteResetPassword()" class="w-full bg-dino-cream border-2 border-dino-brown/20 rounded-2xl px-4 py-3 text-center font-jua text-lg tracking-widest text-dino-brown outline-none focus:border-dino-coral">
+            <div class="flex flex-col gap-2 pt-1">
+                <button type="button" onclick="confirmVoteResetPassword()" class="btn-jelly w-full bg-dino-coral hover:bg-[#ff7883] text-white font-jua text-sm py-3 rounded-2xl border-b-4 border-[#d9626c]">
+                    네, 투표 초기화할게요! ↺
+                </button>
+                <button type="button" onclick="closeVoteResetModal()" class="btn-chip w-full bg-dino-cream hover:bg-dino-yellowLight text-dino-brown font-jua text-xs py-2.5 rounded-2xl border border-dino-brown/15">
                     취소
                 </button>
             </div>
@@ -709,6 +748,7 @@
         const STORAGE_NOTES_KEY = 'tyranno_notes_2026_v3';
         const STORAGE_AWARDS_KEY = 'tyranno_awards_2026_v3';
         const STORAGE_EMBLEM_KEY = 'tyranno_emblem_2026';
+        const STORAGE_MY_VOTES_KEY = 'tyranno_my_votes_2026';
 
         const BADGES = ['최고의 킥 ⚽', '든든한 수비 🛡️', '분위기 메이커 🎉', '성장왕 🚀', '언제나 고마워 💖', '열정 만땅 🔥'];
         const STAMPS = ['🦖', '⚽', '🎄', '💖', '🏆', '✨'];
@@ -895,7 +935,6 @@
             tyrannoRef.on("value", (snapshot) => {
                 const data = snapshot.val();
                 if (!data) {
-                    // DB가 비어 있을 때 현재 상태(또는 초기값) 업로드
                     if (!notes.length) notes = [...DEFAULT_NOTES];
                     isCloudReady = true;
                     syncToCloud();
@@ -1060,6 +1099,20 @@
         // ==========================================
         // AWARDS: 투표 & 발표 로직
         // ==========================================
+        function getMyVotes() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_MY_VOTES_KEY)) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveMyVote(catKey, name) {
+            const mine = getMyVotes();
+            mine[catKey] = name;
+            try { localStorage.setItem(STORAGE_MY_VOTES_KEY, JSON.stringify(mine)); } catch (e) {}
+        }
+
         function initAwardsUI() {
             renderVoteCards();
             renderAnnouncedVoteResults();
@@ -1122,9 +1175,35 @@
             if (!awardsState.votes[catKey]) awardsState.votes[catKey] = {};
             awardsState.votes[catKey][name] = (Number(awardsState.votes[catKey][name]) || 0) + 1;
             saveAwardsState();
+            saveMyVote(catKey, name);
             renderVoteCards();
             renderAnnouncedVoteResults();
-            showToast(`"${name}"님에게 소중한 1표 완료!`, '🗳️');
+            openMyVoteModal();
+        };
+
+        window.openMyVoteModal = function() {
+            const mine = getMyVotes();
+            const categories = [
+                ...mvpPositions,
+                { key: 'growth', label: '풋살 성장왕', icon: '🚀' }
+            ];
+            const listEl = document.getElementById('myVoteSummaryList');
+            listEl.innerHTML = categories.map(cat => {
+                const pick = mine[cat.key];
+                return `
+                    <div class="flex items-center justify-between text-xs border-b border-dino-brown/10 pb-1.5 last:border-b-0 last:pb-0">
+                        <span class="font-jua text-dino-brown/80">${cat.icon} ${cat.label}</span>
+                        <span class="font-jua ${pick ? 'text-[#1B4332]' : 'text-dino-brown/40'}">${pick ? escapeHtml(pick) : '아직 미투표'}</span>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('myVoteModal').classList.remove('hidden');
+        };
+
+        window.closeMyVoteModal = function(event) {
+            if (!event || event.target.id === 'myVoteModal') {
+                document.getElementById('myVoteModal').classList.add('hidden');
+            }
         };
 
         window.revealVoteResults = function() {
@@ -1168,9 +1247,31 @@
             showToast('투표 마감! 수상자 발표가 시작되었습니다! 🎉', '🏆');
         };
 
-        window.resetAllVotes = function() {
+        window.openVoteResetModal = function() {
+            const input = document.getElementById('voteResetPasswordInput');
+            if (input) input.value = '';
+            document.getElementById('voteResetPasswordModal').classList.remove('hidden');
+            setTimeout(() => { if (input) input.focus(); }, 100);
+        };
+
+        window.closeVoteResetModal = function(event) {
+            if (!event || event.target.id === 'voteResetPasswordModal') {
+                document.getElementById('voteResetPasswordModal').classList.add('hidden');
+            }
+        };
+
+        window.confirmVoteResetPassword = function() {
+            const input = document.getElementById('voteResetPasswordInput');
+            const pw = input ? input.value.trim() : '';
+            if (pw !== '1224') {
+                showToast('비밀번호가 틀렸어요! 운영진만 초기화할 수 있습니다.', '🔒');
+                if (input) { input.value = ''; input.focus(); }
+                return;
+            }
+            closeVoteResetModal();
             awardsState.votes = { fixo: {}, ala: {}, pivo: {}, goleiro: {}, growth: {} };
             awardsState.votesRevealed = false;
+            try { localStorage.removeItem(STORAGE_MY_VOTES_KEY); } catch (e) {}
             saveAwardsState();
             renderVoteCards();
             renderAnnouncedVoteResults();
@@ -1586,7 +1687,10 @@
         };
 
         window.openResetModal = function() {
+            const input = document.getElementById('fullResetPasswordInput');
+            if (input) input.value = '';
             document.getElementById('resetConfirmModal').classList.remove('hidden');
+            setTimeout(() => { if (input) input.focus(); }, 100);
         };
         window.closeResetModal = function(event) {
             if (!event || event.target.id === 'resetConfirmModal') {
@@ -1594,8 +1698,16 @@
             }
         };
         window.executeFullReset = function() {
+            const input = document.getElementById('fullResetPasswordInput');
+            const pw = input ? input.value.trim() : '';
+            if (pw !== '1224') {
+                showToast('비밀번호가 틀렸어요! 운영진만 리셋할 수 있습니다.', '🔒');
+                if (input) { input.value = ''; input.focus(); }
+                return;
+            }
             notes = [];
             awardsState = createInitialAwards();
+            try { localStorage.removeItem(STORAGE_MY_VOTES_KEY); } catch (e) {}
             syncToCloud();
             document.getElementById('devRevealedCard').classList.add('hidden');
             document.getElementById('devBlindCard').classList.remove('hidden');
