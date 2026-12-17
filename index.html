@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>티라노 마음 나누기 | 2026 FC 티라노 송년회</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 뽀짝한 한글 폰트 (Jua + Gowun Dodum) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        jua: ['"Jua"', 'sans-serif'],
+                        gowun: ['"Gowun Dodum"', 'sans-serif'],
+                    },
+                    colors: {
+                        dino: {
+                            cream: '#FFFDF7',
+                            dot: '#F3E8D9',
+                            brown: '#4A3B32',
+                            mint: '#7ED6C1',
+                            mintLight: '#E8F9F4',
+                            coral: '#FF8A93',
+                            coralLight: '#FFF0F1',
+                            yellow: '#FFE082',
+                            yellowLight: '#FFF9E5',
+                            lavender: '#C9B8FF',
+                            lavenderLight: '#F3F0FF',
+                            sky: '#8AD0FF',
+                            skyLight: '#ECF7FF',
+                            green: '#1B4332',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            font-family: 'Gowun Dodum', sans-serif;
+            color: #4A3B32;
+            background-color: #FFF6E9;
+            background-image:
+                radial-gradient(#FFD8BE 1.8px, transparent 1.8px),
+                radial-gradient(#D8F3DC 1.6px, transparent 1.6px),
+                radial-gradient(#FDE2E4 2.2px, transparent 2.2px);
+            background-size: 28px 28px, 28px 28px, 56px 56px;
+            background-position: 0 0, 14px 14px, 7px 21px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* 모바일 앱 프레임 */
+        .app-shell {
+            background-color: #FFFDF7;
+            background-image: radial-gradient(#F3E5D0 1.4px, transparent 1.4px);
+            background-size: 18px 18px;
+            box-shadow: 0 18px 50px rgba(74, 59, 50, 0.14);
+        }
+        /* 은은한 연말 눈꽃/반짝이 데코 */
+        @keyframes softTwinkle {
+            0%, 100% { opacity: 0.45; transform: scale(0.95); }
+            50% { opacity: 0.95; transform: scale(1.08); }
+        }
+        .holiday-twinkle {
+            animation: softTwinkle 2.8s ease-in-out infinite;
+        }
+        /* 모바일 앱 프레임 */
+        .app-shell {
+            background-color: #FFFDF7;
+            background-image: radial-gradient(#F3E5D0 1.4px, transparent 1.4px);
+            background-size: 18px 18px;
+            box-shadow: 0 18px 50px rgba(74, 59, 50, 0.14);
+        }
+        /* 마스킹 테이프 장식 (도톰한 파스텔 스티커 감성) */
+        .washi-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2.5deg);
+            width: 78px;
+            height: 22px;
+            background: rgba(255, 224, 130, 0.85);
+            border-left: 3px dotted rgba(255, 255, 255, 0.9);
+            border-right: 3px dotted rgba(255, 255, 255, 0.9);
+            border-radius: 3px;
+            box-shadow: 0 3px 6px rgba(74, 59, 50, 0.12);
+            z-index: 5;
+        }
+        .washi-mint { background: rgba(126, 214, 193, 0.82); transform: translateX(-50%) rotate(2.5deg); }
+        .washi-coral { background: rgba(255, 138, 147, 0.78); transform: translateX(-50%) rotate(-2deg); }
+        .washi-lav { background: rgba(201, 184, 255, 0.85); transform: translateX(-50%) rotate(2deg); }
+        .washi-sky { background: rgba(138, 208, 255, 0.82); transform: translateX(-50%) rotate(-2.8deg); }
+
+        /* 초창기 감성 도톰한 스티커 카드 */
+        .sticker-card {
+            border: 3px solid #4A3B32 !important;
+            box-shadow: 0 5px 0 rgba(74, 59, 50, 0.14) !important;
+        }
+
+        /* 입체 젤리 버튼 (더 통통하게) */
+        .btn-jelly {
+            border: 2.5px solid #4A3B32 !important;
+            box-shadow: 0 4px 0 #4A3B32 !important;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .btn-jelly:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #4A3B32 !important;
+        }
+        .btn-chip {
+            border-width: 2px;
+            border-color: #4A3B32;
+            box-shadow: 0 2px 0 rgba(74, 59, 50, 0.18);
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+        .btn-chip:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 0 rgba(74, 59, 50, 0.18);
+        }
+
+        /* 애니메이션 */
+        @keyframes popIn {
+            0% { transform: scale(0.9) translateY(8px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes eggWobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-8deg) scale(1.04); }
+            75% { transform: rotate(8deg) scale(1.04); }
+        }
+        .animate-wobble {
+            animation: eggWobble 0.45s ease-in-out;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: fixed;
+            top: -10px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+        /* 입력창 16px 고정 (iOS 자동 줌 방지) + 뽀짝한 폰트 강제 통일 */
+        input, textarea, select {
+            font-size: 16px !important;
+            font-family: 'Gowun Dodum', sans-serif !important;
+        }
+        input::placeholder, textarea::placeholder {
+            font-family: 'Gowun Dodum', sans-serif !important;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center items-start">
+
+    <!-- 모바일 퍼스트 중앙 앱 컨테이너 -->
+    <div class="app-shell w-full max-w-[460px] min-h-screen shadow-2xl border-x border-dino-brown/10 flex flex-col relative pb-24">
+
+        <!-- 상단 컴팩트 스티키 바 -->
+        <div class="sticky top-0 z-30 bg-[#FFFDF7]/95 backdrop-blur-md px-4 py-2.5 border-b-2 border-[#E63946]/20 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-base">🎄</span>
+                <span class="font-jua text-xs text-[#1B4332] tracking-wide">FC TYRANNO 2026</span>
+                <span class="text-[10px] text-[#E63946] holiday-twinkle">✨</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button type="button" onclick="downloadFullArchive()" class="btn-chip bg-dino-mintLight hover:bg-dino-mint text-[#1B4332] font-jua text-[11px] px-2.5 py-1 rounded-full flex items-center gap-1" title="쪽지와 시상식 결과 전체를 텍스트 파일로 저장">
+                    <span>💾</span>
+                    <span>기록 저장</span>
+                </button>
+                <button type="button" onclick="copyAllNotes()" class="btn-chip bg-dino-yellowLight hover:bg-dino-yellow text-dino-brown font-jua text-[11px] px-2.5 py-1 rounded-full flex items-center gap-1" title="롤링페이퍼 전체 복사">
+                    <span>📋</span>
+                    <span>복사</span>
+                </button>
+                <button type="button" onclick="openResetModal()" class="btn-chip bg-dino-coralLight hover:bg-dino-coral hover:text-white text-dino-coral font-jua text-[11px] px-2.5 py-1 rounded-full flex items-center gap-1" title="테스트 데이터 초기화">
+                    <span>↺</span>
+                    <span>리셋</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 헤더: FC 티라노 공식 앰블럼 + 산타 모자 + 타이틀 -->
+        <header class="px-5 pt-5 pb-4 text-center relative overflow-hidden">
+            <!-- 은은한 연말 포인트 장식 (10% 감성) -->
+            <span class="absolute left-6 top-6 text-sm opacity-60 holiday-twinkle pointer-events-none" style="animation-delay: 0.2s;">❄️</span>
+            <span class="absolute right-7 top-9 text-sm opacity-70 holiday-twinkle pointer-events-none" style="animation-delay: 1s;">✨</span>
+            <span class="absolute right-11 top-20 text-xs opacity-50 holiday-twinkle pointer-events-none" style="animation-delay: 1.6s;">🎁</span>
+            <span class="absolute left-10 top-24 text-xs opacity-50 holiday-twinkle pointer-events-none" style="animation-delay: 0.7s;">🌟</span>
+            <div class="relative w-28 h-28 mx-auto mb-2.5">
+                <!-- 산타 모자 SVG (앰블럼 위에 쏙!) -->
+                <svg viewBox="0 0 120 70" class="w-16 h-11 absolute -top-5 -left-3 -rotate-12 z-20 pointer-events-none drop-shadow-md">
+                    <path d="M18 54 C24 22 66 8 92 26 C100 32 104 42 104 46 L76 46 C72 34 52 28 32 54 Z" fill="#E63946" stroke="#4A3B32" stroke-width="4" stroke-linejoin="round"/>
+                    <rect x="12" y="48" width="66" height="16" rx="8" fill="#FFFDF7" stroke="#4A3B32" stroke-width="4"/>
+                    <circle cx="102" cy="48" r="10" fill="#FFFDF7" stroke="#4A3B32" stroke-width="4"/>
+                </svg>
+
+                <!-- 앰블럼 클릭 시 파일 업로드 가능 -->
+                <label class="block w-full h-full rounded-full overflow-hidden border-[4px] border-dino-brown shadow-[0_5px_0_rgba(74,59,50,0.18)] bg-[#1B4332] cursor-pointer relative group">
+                    <img id="emblemImg" src="image_2af8c4.jpg" alt="FC 티라노 앰블럼" onerror="handleEmblemError(this)" class="w-full h-full object-cover">
+                    <div id="emblemFallback" class="hidden w-full h-full flex flex-col items-center justify-center text-[#F5F0DC] p-2">
+                        <span class="text-3xl">🦖</span>
+                        <span class="font-jua text-[10px] leading-tight mt-0.5">사진 넣기<br>(클릭/Ctrl+V)</span>
+                    </div>
+                    <input type="file" accept="image/*" onchange="handleEmblemUpload(event)" class="hidden">
+                </label>
+                <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-dino-yellow border-2 border-dino-brown flex items-center justify-center text-xs shadow-sm pointer-events-none">📷</span>
+            </div>
+
+            <h1 class="font-jua text-[26px] text-dino-brown leading-tight drop-shadow-[0_2px_0_#FFE082]">
+                티라노 마음 나누기
+            </h1>
+            <p class="text-xs text-dino-brown/75 mt-1 font-gowun">
+                2026 FC 티라노 연말 송년회 & 어워즈 ⚽🎄
+            </p>
+            <div class="inline-flex items-center gap-1.5 mt-2 bg-white/90 border border-dino-brown/15 rounded-full px-3 py-1">
+                <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span id="syncStatusText" class="text-[10px] font-jua text-dino-brown/70">2026 FC 티라노 연말 송년회</span>
+            </div>
+        </header>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main class="flex-1 px-4 space-y-4">
+
+            <!-- ==========================================
+                 TAB 1: 🏆 티라노 연말시상식
+            =========================================== -->
+            <section id="tab-awards" class="space-y-4">
+                <!-- 시상식 서브 탭 (투표 / 발표 분리) -->
+                <div class="bg-white rounded-2xl p-1.5 border-2 border-dino-brown/15 shadow-xs grid grid-cols-2 gap-1.5">
+                    <button type="button" id="subtab-vote" onclick="switchAwardsSubTab('vote')" class="font-jua text-sm py-2.5 rounded-xl bg-dino-yellow text-dino-brown border-b-2 border-[#d4b24c] transition">
+                        🗳️ 1. 회원 투표 코너
+                    </button>
+                    <button type="button" id="subtab-announce" onclick="switchAwardsSubTab('announce')" class="font-jua text-sm py-2.5 rounded-xl text-dino-brown/60 hover:bg-dino-cream transition">
+                        🎉 2. 수상자 발표
+                    </button>
+                </div>
+
+                <!-- [서브 탭 1] 회원 투표 코너 (비밀 투표) -->
+                <div id="awards-panel-vote" class="space-y-4">
+                    <div class="bg-dino-lavenderLight rounded-3xl p-4 border-2 border-dino-brown/15 text-center space-y-1 relative mt-2">
+                        <div class="washi-tape washi-lav"></div>
+                        <h2 class="font-jua text-lg text-dino-brown">🤫 비밀 투표 진행 중!</h2>
+                        <p class="text-[11px] text-dino-brown/75">
+                            내 마음속 포지션별 MVP와 풋살 성장왕을 뽑아주세요!<br>
+                            <strong>득표수와 1위는 발표 버튼을 누르기 전까지 비밀이에요.</strong>
+                        </p>
+                    </div>
+
+                    <div id="voteCardsContainer" class="space-y-3"></div>
+
+                    <div class="bg-white rounded-3xl p-4 border-2 border-dino-brown/15 text-center space-y-2">
+                        <button type="button" onclick="revealVoteResults()" class="btn-jelly w-full bg-dino-coral hover:bg-[#ff7883] text-white font-jua text-sm py-3 rounded-2xl border-b-4 border-[#d9626c]">
+                            📢 투표 마감 & 수상자 발표하기
+                        </button>
+                        <button type="button" onclick="resetAllVotes()" class="text-[11px] text-dino-brown/50 underline hover:text-dino-coral pt-1">
+                            투표만 초기화하기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- [서브 탭 2] 수상자 발표 (NEXT로 한 칸씩 역순 공개) -->
+                <div id="awards-panel-announce" class="hidden space-y-4">
+                    <!-- 발표 컨트롤 바 -->
+                    <div class="sticker-card bg-white rounded-3xl p-4 flex flex-col gap-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="font-jua text-sm text-dino-brown">🎉 2026 티라노 어워즈</span>
+                                <p class="text-[11px] text-dino-brown/65">NEXT를 누를 때마다 <strong>새 수상 내역이 맨 위</strong>에 떠요!</p>
+                            </div>
+                            <span id="announceProgressBadge" class="bg-dino-yellowLight border-2 border-dino-brown font-jua text-xs px-3 py-1 rounded-full text-dino-brown">0 / 5 공개됨</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" id="nextAnnounceBtn" onclick="nextAnnounceStep()" class="btn-jelly flex-1 bg-dino-mint hover:bg-[#6bcab3] text-[#1B4332] font-jua text-base py-3 rounded-2xl">
+                                NEXT 다음 수상자 공개! ▶
+                            </button>
+                            <button type="button" onclick="resetAnnounceStep()" class="btn-chip bg-dino-cream hover:bg-dino-yellowLight text-dino-brown font-jua text-xs px-3.5 rounded-2xl">
+                                처음부터 ↺
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 빈 대기 화면 (0/5 일 때) -->
+                    <div id="announceEmptyNotice" class="bg-white/90 rounded-3xl p-8 border-2 border-dashed border-dino-brown/20 text-center space-y-2">
+                        <div class="text-4xl animate-bounce">🥁</div>
+                        <p class="font-jua text-base text-dino-brown">두근두근 발표 대기 중!</p>
+                        <p class="text-xs text-dino-brown/65">위의 <strong>NEXT</strong> 버튼을 눌러 첫 번째 시상을 시작해주세요.</p>
+                    </div>
+
+                    <!-- 수상 내역 역순 컨테이너 (flex-col + order: -step) -->
+                    <div id="announceCardsStack" class="flex flex-col gap-5">
+
+                        <!-- [Step 1] 회원 투표 결과 발표 -->
+                        <div id="announce-step-1" style="order: -1;" class="hidden bg-white rounded-3xl p-5 border-2 border-dino-brown/15 shadow-sm relative mt-2 animate-pop">
+                            <div class="washi-tape washi-lav"></div>
+                            <div class="text-center mb-3">
+                                <span class="bg-dino-lavenderLight text-dino-brown font-jua text-xs px-3 py-1 rounded-full border border-dino-brown/15">부문 1</span>
+                                <h3 class="font-jua text-xl text-dino-brown mt-1.5">🗳️ 회원 투표 결과 발표</h3>
+                                <p class="text-[11px] text-dino-brown/65">포지션별 MVP & 풋살 성장왕</p>
+                            </div>
+                            <div id="announcedVoteResults" class="space-y-2.5"></div>
+                        </div>
+
+                        <!-- [Step 2] 반짝반짝 신인상 -->
+                        <div id="announce-step-2" style="order: -2;" class="hidden bg-dino-yellowLight rounded-3xl p-5 border-2 border-dino-brown/15 shadow-sm relative mt-2 animate-pop">
+                            <div class="washi-tape"></div>
+                            <div class="text-center mb-4">
+                                <span class="bg-white text-dino-brown font-jua text-xs px-3 py-1 rounded-full border border-dino-brown/15">부문 2</span>
+                                <h3 class="font-jua text-xl text-dino-brown mt-1.5">🌟 반짝반짝 신인상</h3>
+                                <p class="text-[11px] text-dino-brown/70">올 한 해 FC 티라노의 새로운 에너지!</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5 mb-3">
+                                <div class="bg-white rounded-2xl p-3 text-center border border-dino-brown/10 shadow-2xs">
+                                    <div class="text-2xl mb-1">🐥</div>
+                                    <div class="font-jua text-base text-dino-brown">정승진</div>
+                                    <p class="text-[11px] text-dino-brown/70 mt-1 leading-snug">놀라운 적응력과 파이팅 넘치는 플레이!</p>
+                                </div>
+                                <div class="bg-white rounded-2xl p-3 text-center border border-dino-brown/10 shadow-2xs">
+                                    <div class="text-2xl mb-1">🐣</div>
+                                    <div class="font-jua text-base text-dino-brown">이소연</div>
+                                    <p class="text-[11px] text-dino-brown/70 mt-1 leading-snug">풋풋한 열정과 에너지로 팀에 활기를!</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="launchConfetti()" class="btn-chip flex-1 bg-white hover:bg-dino-yellow font-jua text-xs py-2.5 rounded-xl border border-dino-brown/20">
+                                    🎉 축하 꽃가루 터뜨리기
+                                </button>
+                                <button type="button" onclick="sendClap('rookie')" class="btn-chip flex-1 bg-dino-coral text-white font-jua text-xs py-2.5 rounded-xl border-b-2 border-[#d9626c]">
+                                    👏 박수 보내기 (<span id="clapCount-rookie">0</span>)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- [Step 3] 개근왕 출석왕 TOP 3 -->
+                        <div id="announce-step-3" style="order: -3;" class="hidden bg-dino-mintLight rounded-3xl p-5 border-2 border-dino-brown/15 shadow-sm relative mt-2 animate-pop">
+                            <div class="washi-tape washi-mint"></div>
+                            <div class="text-center mb-4">
+                                <span class="bg-white text-[#1B4332] font-jua text-xs px-3 py-1 rounded-full border border-[#1B4332]/20">부문 3</span>
+                                <h3 class="font-jua text-xl text-dino-brown mt-1.5">🔥 성실함의 아이콘 출석왕</h3>
+                                <p class="text-[11px] text-dino-brown/70">2026 출석부 기준 TOP 3</p>
+                            </div>
+                            <div id="attendancePodium" class="flex items-end justify-center gap-2 pt-3 pb-2"></div>
+                            <div class="text-center mt-2">
+                                <button type="button" onclick="toggleAttendanceEdit()" class="text-[11px] font-jua text-[#1B4332] underline">
+                                    ✏️ 수상자/횟수 현장 수정
+                                </button>
+                            </div>
+                            <div id="attendanceEditBox" class="hidden mt-3 bg-white rounded-2xl p-3 border border-dino-brown/15 space-y-2">
+                                <div id="attendanceEditInputs" class="space-y-1.5"></div>
+                                <button type="button" onclick="saveAttendanceEdit()" class="btn-jelly w-full bg-[#1B4332] text-white font-jua text-xs py-2 rounded-xl border-b-2 border-[#0f291e]">
+                                    수정 내용 저장하기
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- [Step 4] 두근두근 풋살 발전왕 (비밀 입력 + 선물상자) -->
+                        <div id="announce-step-4" style="order: -4;" class="hidden bg-dino-skyLight rounded-3xl p-5 border-2 border-dino-brown/15 shadow-sm relative mt-2 animate-pop">
+                            <div class="washi-tape washi-sky"></div>
+                            <div class="text-center mb-3">
+                                <span class="bg-white text-dino-brown font-jua text-xs px-3 py-1 rounded-full border border-dino-brown/15">부문 4</span>
+                                <h3 class="font-jua text-xl text-dino-brown mt-1.5">🚀 풋살 발전왕</h3>
+                                <p class="text-[11px] text-dino-brown/70">선물 상자를 터치해서 수상자를 공개하세요!</p>
+                            </div>
+
+                            <!-- 블라인드 선물상자 -->
+                            <button type="button" id="devBlindCard" onclick="revealDevWinner()" class="w-full bg-white rounded-2xl p-6 border-2 border-dashed border-dino-sky text-center space-y-2 hover:bg-dino-yellowLight/40 transition">
+                                <div class="text-5xl animate-bounce">🎁</div>
+                                <div class="font-jua text-base text-dino-brown">터치해서 수상자 공개!</div>
+                                <div class="text-[11px] text-dino-brown/60">두구두구... 과연 누구일까요?</div>
+                            </button>
+
+                            <!-- 공개된 수상자 카드 -->
+                            <div id="devRevealedCard" class="hidden w-full bg-white rounded-2xl p-5 border-2 border-dino-sky text-center space-y-2 animate-pop">
+                                <div class="text-4xl">🏆✨</div>
+                                <div id="devWinnerNameDisplay" class="font-jua text-2xl text-[#1B4332]">수상자 이름</div>
+                                <p class="text-xs text-dino-brown/70">놀라운 성장 속도를 보여주셨어요! 최고예요 👏</p>
+                                <button type="button" onclick="hideDevWinner()" class="text-[11px] text-dino-brown/50 underline mt-1">다시 선물상자로 숨기기</button>
+                            </div>
+
+                            <!-- 비밀 입력창 (저장 후 이름 비노출) -->
+                            <div class="mt-3 flex gap-1.5">
+                                <input id="devWinnerInput" type="text" placeholder="발전왕 수상자 이름 입력" class="flex-1 bg-white border border-dino-brown/20 rounded-xl px-3 py-2 text-dino-brown outline-none focus:border-dino-sky">
+                                <button type="button" onclick="saveDevWinnerName()" class="btn-chip bg-dino-brown text-white font-jua text-xs px-3.5 rounded-xl shrink-0">
+                                    비밀 저장
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- [Step 5] 슬픈이별왕 -->
+                        <div id="announce-step-5" style="order: -5;" class="hidden bg-dino-coralLight rounded-3xl p-5 border-2 border-dino-brown/15 shadow-sm relative mt-2 animate-pop">
+                            <div class="washi-tape washi-coral"></div>
+                            <div class="text-center mb-4">
+                                <span class="bg-white text-dino-coral font-jua text-xs px-3 py-1 rounded-full border border-dino-coral/30">부문 5</span>
+                                <h3 class="font-jua text-xl text-dino-brown mt-1.5">😭 슬픈이별왕</h3>
+                                <p class="text-[11px] text-dino-brown/70">함께 뛴 모든 순간을 잊지 않을게요</p>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 mb-3">
+                                <div class="bg-white rounded-2xl p-2.5 text-center border border-dino-brown/10">
+                                    <div class="text-xl mb-0.5">💌</div>
+                                    <div class="font-jua text-sm text-dino-brown">신혜리</div>
+                                    <p class="text-[10px] text-dino-brown/70 mt-0.5">언제나 응원해!</p>
+                                </div>
+                                <div class="bg-white rounded-2xl p-2.5 text-center border border-dino-brown/10">
+                                    <div class="text-xl mb-0.5">⚽</div>
+                                    <div class="font-jua text-sm text-dino-brown">장해든</div>
+                                    <p class="text-[10px] text-dino-brown/70 mt-0.5">다시 뛰러 오기!</p>
+                                </div>
+                                <div class="bg-white rounded-2xl p-2.5 text-center border border-dino-brown/10">
+                                    <div class="text-xl mb-0.5">🦖</div>
+                                    <div class="font-jua text-sm text-dino-brown">윤혜민</div>
+                                    <p class="text-[10px] text-dino-brown/70 mt-0.5">영원한 티라노!</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2 mb-2.5">
+                                <button type="button" onclick="sendClap('farewellCry')" class="btn-chip flex-1 bg-white font-jua text-xs py-2 rounded-xl border border-dino-brown/20">
+                                    😭 가지마요 (<span id="clapCount-farewellCry">0</span>)
+                                </button>
+                                <button type="button" onclick="sendClap('farewellCheer')" class="btn-chip flex-1 bg-white font-jua text-xs py-2 rounded-xl border border-dino-brown/20">
+                                    💖 응원해요 (<span id="clapCount-farewellCheer">0</span>)
+                                </button>
+                            </div>
+                            <button type="button" onclick="goWriteToFarewell()" class="btn-jelly w-full bg-dino-coral text-white font-jua text-xs py-2.5 rounded-xl border-b-2 border-[#d9626c]">
+                                ✍️ 신혜리·장해든·윤혜민에게 한마디 쪽지 쓰기
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 TAB 2: 💌 마음 우체통 (롤링페이퍼 보드)
+            =========================================== -->
+            <section id="tab-board" class="hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-jua text-lg text-dino-brown">💌 마음 우체통</h2>
+                        <p class="text-[11px] text-dino-brown/65">카드를 터치하면 크게 볼 수 있어요!</p>
+                    </div>
+                    <span id="noteCountBadge" class="bg-dino-yellowLight border border-dino-brown/20 font-jua text-xs px-3 py-1 rounded-full">0개의 마음</span>
+                </div>
+
+                <!-- 필터 칩 -->
+                <div id="boardFilterChips" class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar"></div>
+
+                <!-- 쪽지 카드 목록 -->
+                <div id="notesGrid" class="space-y-3.5"></div>
+            </section>
+
+            <!-- ==========================================
+                 TAB 3: ✍️ 쪽지 쓰기
+            =========================================== -->
+            <section id="tab-write" class="hidden space-y-4">
+                <div class="bg-white rounded-3xl p-5 border-2 border-dino-brown/15 shadow-sm relative mt-2 space-y-4">
+                    <div class="washi-tape washi-mint"></div>
+                    <div class="text-center">
+                        <h2 class="font-jua text-xl text-dino-brown">✍️ 따뜻한 쪽지 남기기</h2>
+                        <p class="text-[11px] text-dino-brown/65">2026년 함께 뛰어준 팀원에게 마음을 전해요!</p>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="font-jua text-xs text-dino-brown block">받는 사람</label>
+                        <input id="recipientInput" type="text" placeholder="예: FC 티라노 전체, 정수연, 정재은..." class="w-full bg-dino-cream border border-dino-brown/20 rounded-2xl px-3.5 py-2.5 text-dino-brown outline-none focus:border-dino-mint">
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="font-jua text-xs text-dino-brown block">칭찬 뱃지</label>
+                        <div id="badgeSelector" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="font-jua text-xs text-dino-brown block">전하고 싶은 마음</label>
+                        <textarea id="messageInput" rows="4" placeholder="올 한 해 정말 고마웠어요! 내년에도 다치지 말고 재밌게 공 차요 ⚽" class="w-full bg-dino-cream border border-dino-brown/20 rounded-2xl px-3.5 py-2.5 text-dino-brown outline-none focus:border-dino-mint resize-none"></textarea>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <label class="font-jua text-xs text-dino-brown">보내는 사람</label>
+                            <label class="flex items-center gap-1.5 text-xs text-dino-brown/80 cursor-pointer">
+                                <input id="anonymousCheck" type="checkbox" onchange="toggleAnonymous()" class="rounded accent-dino-coral w-4 h-4">
+                                <span>익명으로 보내기</span>
+                            </label>
+                        </div>
+                        <input id="senderInput" type="text" placeholder="이름 또는 등번호 (예: 10번 재은)" class="w-full bg-dino-cream border border-dino-brown/20 rounded-2xl px-3.5 py-2.5 text-dino-brown outline-none focus:border-dino-mint">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="space-y-1.5">
+                            <label class="font-jua text-xs text-dino-brown block">스탬프</label>
+                            <div id="stampSelector" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="font-jua text-xs text-dino-brown block">편지지 색</label>
+                            <div id="colorSelector" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="submitNote()" class="btn-jelly w-full bg-dino-mint hover:bg-[#6bcab3] text-[#1B4332] font-jua text-base py-3.5 rounded-2xl border-b-4 border-[#4da690] shadow-sm">
+                        우체통에 쪽지 쏙 넣기! 💌
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 TAB 4: 🥚 티라노 알 깨기 (송년회 토크 게임)
+            =========================================== -->
+            <section id="tab-egg" class="hidden space-y-4">
+                <div class="bg-white rounded-3xl p-6 border-2 border-dino-brown/15 shadow-sm relative mt-2 text-center space-y-4">
+                    <div class="washi-tape"></div>
+                    <div>
+                        <h2 class="font-jua text-xl text-dino-brown">🥚 티라노 알 깨기</h2>
+                        <p class="text-xs text-dino-brown/70 mt-0.5">공룡알을 톡톡 눌러 송년회 토크 주제를 뽑아보세요!</p>
+                    </div>
+
+                    <button type="button" id="dinoEggBtn" onclick="crackEgg()" class="mx-auto w-44 h-48 relative flex items-center justify-center cursor-pointer transition hover:scale-105 active:scale-95 focus:outline-none">
+                        <!-- 반짝이 효과 -->
+                        <span id="eggSparkleL" class="hidden absolute -left-2 top-6 text-2xl animate-bounce">✨</span>
+                        <span id="eggSparkleR" class="hidden absolute -right-2 top-10 text-2xl animate-bounce">🌟</span>
+
+                        <!-- 귀여운 공룡알 SVG -->
+                        <svg id="eggSvgClosed" viewBox="0 0 140 160" class="w-36 h-40 drop-shadow-md">
+                            <ellipse cx="70" cy="148" rx="42" ry="8" fill="#4A3B32" opacity="0.12"/>
+                            <path d="M70 14 C34 14 16 62 16 98 C16 130 40 146 70 146 C100 146 124 130 124 98 C124 62 106 14 70 14 Z" fill="#FFF9E5" stroke="#4A3B32" stroke-width="5" stroke-linejoin="round"/>
+                            <circle cx="48" cy="68" r="11" fill="#7ED6C1" stroke="#4A3B32" stroke-width="3"/>
+                            <circle cx="90" cy="96" r="14" fill="#FF8A93" opacity="0.85" stroke="#4A3B32" stroke-width="3"/>
+                            <circle cx="84" cy="48" r="7" fill="#C9B8FF" stroke="#4A3B32" stroke-width="2.5"/>
+                            <circle cx="44" cy="112" r="8" fill="#FFE082" stroke="#4A3B32" stroke-width="2.5"/>
+                            <ellipse cx="44" cy="42" rx="6" ry="11" transform="rotate(24 44 42)" fill="#FFFFFF" opacity="0.85"/>
+                            <path id="eggCrackLine" d="M22 86 L46 74 L64 92 L82 72 L102 88 L118 78" fill="none" stroke="#4A3B32" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" class="opacity-0 transition-opacity duration-200"/>
+                        </svg>
+
+                        <!-- 깨진 후 아기 티라노 + 껍질 SVG -->
+                        <svg id="eggSvgCracked" viewBox="0 0 140 160" class="hidden w-36 h-40 drop-shadow-md animate-pop">
+                            <ellipse cx="70" cy="148" rx="44" ry="8" fill="#4A3B32" opacity="0.12"/>
+                            <g transform="translate(24, -10) rotate(22 70 40)">
+                                <path d="M36 52 C36 28 52 16 70 16 C88 16 104 28 104 52 L90 42 L74 56 L58 40 L44 54 Z" fill="#FFF9E5" stroke="#4A3B32" stroke-width="4" stroke-linejoin="round"/>
+                                <circle cx="62" cy="30" r="6" fill="#7ED6C1" stroke="#4A3B32" stroke-width="2"/>
+                            </g>
+                            <g>
+                                <circle cx="70" cy="78" r="28" fill="#7ED6C1" stroke="#4A3B32" stroke-width="4.5"/>
+                                <ellipse cx="52" cy="84" rx="5.5" ry="3.5" fill="#FF8A93" opacity="0.8"/>
+                                <ellipse cx="88" cy="84" rx="5.5" ry="3.5" fill="#FF8A93" opacity="0.8"/>
+                                <circle cx="58" cy="74" r="4.2" fill="#4A3B32"/>
+                                <circle cx="59.5" cy="72.5" r="1.4" fill="#FFFFFF"/>
+                                <circle cx="82" cy="74" r="4.2" fill="#4A3B32"/>
+                                <circle cx="83.5" cy="72.5" r="1.4" fill="#FFFFFF"/>
+                                <path d="M62 84 Q70 92 78 84" fill="none" stroke="#4A3B32" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M64 51 L70 40 L76 51" fill="#FFE082" stroke="#4A3B32" stroke-width="3" stroke-linejoin="round"/>
+                            </g>
+                            <path d="M22 92 L42 104 L58 88 L72 106 L88 88 L104 104 L118 92 C118 128 96 146 70 146 C44 146 22 128 22 92 Z" fill="#FFF9E5" stroke="#4A3B32" stroke-width="4.5" stroke-linejoin="round"/>
+                            <circle cx="48" cy="122" r="8" fill="#FFE082" stroke="#4A3B32" stroke-width="2.5"/>
+                            <circle cx="92" cy="124" r="9" fill="#FF8A93" opacity="0.85" stroke="#4A3B32" stroke-width="2.5"/>
+                        </svg>
+                    </button>
+
+                    <div id="eggResultBox" class="bg-dino-cream rounded-2xl p-4 border-2 border-dashed border-dino-brown/20 min-h-[84px] flex items-center justify-center">
+                        <p id="eggTopicText" class="font-jua text-base text-dino-brown leading-snug">알을 눌러서 오늘의 미션을 확인하세요!</p>
+                    </div>
+
+                    <button type="button" onclick="crackEgg()" class="btn-jelly w-full bg-dino-yellow hover:bg-[#f7d56e] text-dino-brown font-jua text-sm py-3 rounded-2xl border-b-4 border-[#d4b24c]">
+                        새로운 토크 주제 뽑기! 🎲
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 하단 고정 플로팅 네비게이션 바 -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] z-40 px-3 pb-3 pt-1">
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl border-[3px] border-dino-brown shadow-[0_6px_0_rgba(74,59,50,0.18)] p-1.5 grid grid-cols-4 gap-1">
+                <button type="button" id="nav-awards" onclick="switchTab('awards')" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl bg-dino-yellowLight text-dino-brown font-jua text-[11px] border-2 border-dino-brown">
+                    <span class="text-lg leading-none mb-0.5">🏆</span>
+                    <span>시상식</span>
+                </button>
+                <button type="button" id="nav-board" onclick="switchTab('board')" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-dino-brown/60 font-jua text-[11px]">
+                    <span class="text-lg leading-none mb-0.5">💌</span>
+                    <span>우체통</span>
+                </button>
+                <button type="button" id="nav-write" onclick="switchTab('write')" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-dino-brown/60 font-jua text-[11px]">
+                    <span class="text-lg leading-none mb-0.5">✍️</span>
+                    <span>쪽지쓰기</span>
+                </button>
+                <button type="button" id="nav-egg" onclick="switchTab('egg')" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-dino-brown/60 font-jua text-[11px]">
+                    <span class="text-lg leading-none mb-0.5">🥚</span>
+                    <span>알깨기</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- 쪽지 크게 보기 모달 -->
+    <div id="noteModal" onclick="closeNoteModal(event)" class="hidden fixed inset-0 z-50 bg-dino-brown/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div id="noteModalCard" onclick="event.stopPropagation()" class="w-full max-w-[360px] bg-white rounded-3xl p-6 border-2 border-dino-brown/20 shadow-xl relative animate-pop space-y-4">
+            <div class="washi-tape"></div>
+            <button type="button" onclick="closeNoteModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 text-dino-brown font-jua text-sm border border-dino-brown/15">✕</button>
+            <div class="space-y-1">
+                <span id="modalBadge" class="inline-block bg-white/90 font-jua text-xs px-3 py-1 rounded-full border border-dino-brown/15">칭찬 뱃지</span>
+                <h3 id="modalRecipient" class="font-jua text-xl text-dino-brown pt-1">To. FC 티라노</h3>
+            </div>
+            <p id="modalMessage" class="text-base text-dino-brown leading-relaxed whitespace-pre-wrap min-h-[90px]"></p>
+            <div class="flex items-center justify-between pt-2 border-t border-dino-brown/10">
+                <span id="modalSender" class="font-jua text-sm text-dino-brown/80">- From. 익명</span>
+                <span id="modalStamp" class="text-2xl">🦖</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 운영진용 전체 리셋 확인 모달 -->
+    <div id="resetConfirmModal" onclick="closeResetModal(event)" class="hidden fixed inset-0 z-50 bg-dino-brown/45 backdrop-blur-xs flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="w-full max-w-[360px] bg-white rounded-3xl p-6 border-2 border-dino-brown/20 shadow-xl relative animate-pop space-y-4 text-center">
+            <div class="text-4xl">🧹🦖</div>
+            <div class="space-y-1">
+                <h3 class="font-jua text-xl text-dino-brown">테스트 데이터를 리셋할까요?</h3>
+                <p class="text-xs text-dino-brown/70 leading-relaxed">
+                    운영진 테스트 중 작성된 <strong>쪽지, 투표수, 발전왕 이름, 발표 진행 단계</strong>가 모두 처음 상태로 깨끗하게 초기화됩니다.
+                </p>
+            </div>
+            <div class="flex flex-col gap-2 pt-1">
+                <button type="button" onclick="executeFullReset()" class="btn-jelly w-full bg-dino-coral hover:bg-[#ff7883] text-white font-jua text-sm py-3 rounded-2xl border-b-4 border-[#d9626c]">
+                    네, 전체 초기화할게요! ↺
+                </button>
+                <button type="button" onclick="closeResetModal()" class="btn-chip w-full bg-dino-cream hover:bg-dino-yellowLight text-dino-brown font-jua text-xs py-2.5 rounded-2xl border border-dino-brown/15">
+                    취소
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[100] bg-dino-brown text-white font-jua text-xs px-4 py-2.5 rounded-full shadow-xl flex items-center gap-1.5 whitespace-nowrap">
+        <span id="toastIcon">✨</span>
+        <span id="toastMsg">알림</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 상수 & 초기 데이터
+        // ==========================================
+        const STORAGE_NOTES_KEY = 'tyranno_notes_2026_v3';
+        const STORAGE_AWARDS_KEY = 'tyranno_awards_2026_v3';
+        const STORAGE_EMBLEM_KEY = 'tyranno_emblem_2026';
+
+        const BADGES = ['베스트 킥 ⚽', '든든한 수비 🛡️', '분위기 메이커 🎉', '성장왕 🚀', '언제나 고마워 💖', '열정 만땅 🔥'];
+        const STAMPS = ['🦖', '⚽', '🎄', '💖', '🏆', '✨'];
+        const NOTE_COLORS = [
+            { id: 'yellow', bg: 'bg-dino-yellowLight', tape: '' },
+            { id: 'mint', bg: 'bg-dino-mintLight', tape: 'washi-mint' },
+            { id: 'coral', bg: 'bg-dino-coralLight', tape: 'washi-coral' },
+            { id: 'lav', bg: 'bg-dino-lavenderLight', tape: 'washi-lav' },
+            { id: 'sky', bg: 'bg-dino-skyLight', tape: 'washi-sky' }
+        ];
+
+        const mvpPositions = [
+            { key: 'fixo', label: '픽소(Fixo) MVP', icon: '🛡️' },
+            { key: 'ala', label: '아라(Ala) MVP', icon: '⚡' },
+            { key: 'pivo', label: '피보(Pivo) MVP', icon: '⚽' },
+            { key: 'goleiro', label: '골레이로(Goleiro) MVP', icon: '🧤' }
+        ];
+
+        const EGG_TOPICS = [
+            '올해 FC 티라노에서 가장 기억에 남는 골이나 선방은? ⚽',
+            '옆자리에 앉은 팀원에게 오늘 꼭 해주고 싶은 칭찬 1가지! 💖',
+            '올해 내 풋살 실력에서 가장 많이 늘었다고 생각하는 부분은? 🚀',
+            '내년 티라노에서 꼭 이루고 싶은 개인 목표는? ✨',
+            '올해 경기 중 가장 웃겼던 해프닝 하나만 풀어주세요! 😂',
+            '오늘 송년회가 끝난 뒤 함께 2차 가고 싶은 사람 지목! 🍻',
+            '신혜리·장해든·윤혜민에게 전하는 따뜻한 한마디! 💌'
+        ];
+
+        const DEFAULT_NOTES = [
+            {
+                id: 'welcome-1',
+                recipient: 'FC 티라노 전체',
+                badge: '언제나 고마워 💖',
+                message: '2026년 한 해 동안 매주 토요일마다 함께 뛰어줘서 정말 고마워요! 내년에도 다치지 말고 재밌게 공 차요 크앙~ 🦖⚽',
+                sender: '운영진 일동',
+                stamp: '🎄',
+                colorId: 'mint',
+                likes: 5,
+                createdAt: Date.now()
+            }
+        ];
+
+        function createInitialAwards() {
+            return {
+                votes: { fixo: {}, ala: {}, pivo: {}, goleiro: {}, growth: {} },
+                votesRevealed: false,
+                announceStep: 0,
+                attendanceTop3: [
+                    { rank: 1, name: '정수연', count: 32 },
+                    { rank: 2, name: '정재은', count: 28 },
+                    { rank: 3, name: '강유림', count: 25 }
+                ],
+                claps: { rookie: 0, farewellCry: 0, farewellCheer: 0 },
+                devWinnerName: ''
+            };
+        }
+
+        // 앱 상태
+        let notes = [];
+        let awardsState = createInitialAwards();
+        let activeFilter = '전체';
+        let selectedBadge = BADGES[0];
+        let selectedStamp = STAMPS[0];
+        let selectedColor = NOTE_COLORS[0].id;
+        let isCloudReady = false;
+
+        // ==========================================
+        // 로컬 저장 / 불러오기
+        // ==========================================
+        function saveNotes() {
+            try { localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(notes)); } catch (e) {}
+        }
+        function saveAwardsState() {
+            try { localStorage.setItem(STORAGE_AWARDS_KEY, JSON.stringify(awardsState)); } catch (e) {}
+        }
+
+        function initApp() {
+            try {
+                const savedEmblem = localStorage.getItem(STORAGE_EMBLEM_KEY);
+                if (savedEmblem) {
+                    const img = document.getElementById('emblemImg');
+                    img.src = savedEmblem;
+                    img.classList.remove('hidden');
+                    document.getElementById('emblemFallback').classList.add('hidden');
+                }
+            } catch (e) {}
+
+            try {
+                const savedNotes = localStorage.getItem(STORAGE_NOTES_KEY);
+                notes = savedNotes ? JSON.parse(savedNotes) : [...DEFAULT_NOTES];
+            } catch (e) {
+                notes = [...DEFAULT_NOTES];
+            }
+
+            try {
+                const savedAwards = localStorage.getItem(STORAGE_AWARDS_KEY);
+                awardsState = savedAwards ? { ...createInitialAwards(), ...JSON.parse(savedAwards) } : createInitialAwards();
+            } catch (e) {
+                awardsState = createInitialAwards();
+            }
+
+            // 로컬/오프라인 모드 표시 (요소가 있을 때만 안전하게 업데이트)
+            const syncDot = document.getElementById('syncStatusDot');
+            const syncText = document.getElementById('syncStatusText');
+            if (syncDot) syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+            if (syncText) syncText.textContent = '2026 FC 티라노 연말 송년회';
+
+            renderFormSelectors();
+            renderBoard();
+            initAwardsUI();
+            switchTab('awards');
+        }
+
+        // ==========================================
+        // 앰블럼 업로드 & Ctrl+V 붙여넣기
+        // ==========================================
+        window.handleEmblemError = function(img) {
+            img.classList.add('hidden');
+            document.getElementById('emblemFallback').classList.remove('hidden');
+        };
+
+        window.handleEmblemUpload = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            applyEmblemFile(file);
+        };
+
+        function applyEmblemFile(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                const img = document.getElementById('emblemImg');
+                img.src = dataUrl;
+                img.classList.remove('hidden');
+                document.getElementById('emblemFallback').classList.add('hidden');
+                try { localStorage.setItem(STORAGE_EMBLEM_KEY, dataUrl); } catch (err) {}
+                showToast('앰블럼 사진이 적용되었어요! 🎅', '🦖');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        window.addEventListener('paste', function(event) {
+            const items = (event.clipboardData || event.originalEvent.clipboardData).items;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.indexOf('image') === 0) {
+                    const file = items[i].getAsFile();
+                    if (file) {
+                        applyEmblemFile(file);
+                        break;
+                    }
+                }
+            }
+        });
+
+        // ==========================================
+        // 공통 UI 유틸 (탭, 토스트, 꽃가루)
+        // ==========================================
+        window.switchTab = function(tabName) {
+            ['awards', 'board', 'write', 'egg'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+                const btn = document.getElementById(`nav-${t}`);
+                if (t === tabName) {
+                    btn.className = 'nav-btn flex flex-col items-center justify-center py-2 rounded-2xl bg-dino-yellowLight text-dino-brown font-jua text-[11px] border-2 border-dino-brown shadow-[0_2px_0_#4A3B32]';
+                } else {
+                    btn.className = 'nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-dino-brown/60 font-jua text-[11px] border-2 border-transparent';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.switchAwardsSubTab = function(sub) {
+            const isVote = sub === 'vote';
+            document.getElementById('awards-panel-vote').classList.toggle('hidden', !isVote);
+            document.getElementById('awards-panel-announce').classList.toggle('hidden', isVote);
+
+            const vBtn = document.getElementById('subtab-vote');
+            const aBtn = document.getElementById('subtab-announce');
+            if (isVote) {
+                vBtn.className = 'font-jua text-sm py-2.5 rounded-xl bg-dino-yellow text-dino-brown border-b-2 border-[#d4b24c] transition';
+                aBtn.className = 'font-jua text-sm py-2.5 rounded-xl text-dino-brown/60 hover:bg-dino-cream transition';
+            } else {
+                aBtn.className = 'font-jua text-sm py-2.5 rounded-xl bg-dino-mint text-[#1B4332] border-b-2 border-[#4da690] transition';
+                vBtn.className = 'font-jua text-sm py-2.5 rounded-xl text-dino-brown/60 hover:bg-dino-cream transition';
+            }
+        };
+
+        window.showToast = function(msg, icon = '✨') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+        };
+
+        window.launchConfetti = function() {
+            const colors = ['#FF8A93', '#FFE082', '#7ED6C1', '#C9B8FF', '#8AD0FF'];
+            for (let i = 0; i < 36; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-piece';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.width = (6 + Math.random() * 6) + 'px';
+                el.style.height = (6 + Math.random() * 10) + 'px';
+                el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                el.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 3200);
+            }
+        };
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        // ==========================================
+        // AWARDS: 투표 & 발표 로직
+        // ==========================================
+        function initAwardsUI() {
+            renderVoteCards();
+            renderAnnouncedVoteResults();
+            renderAttendancePodium();
+            updateClapCounts();
+            updateAnnounceVisibility();
+
+            // 발전왕 입력창은 비밀 유지를 위해 절대 기존 이름을 띄우지 않음
+            const devInput = document.getElementById('devWinnerInput');
+            devInput.value = '';
+            devInput.placeholder = awardsState.devWinnerName ? '비밀로 저장 완료! (수정 시 새로 입력)' : '발전왕 수상자 이름 입력';
+            document.getElementById('devWinnerNameDisplay').textContent = awardsState.devWinnerName || '아래에서 이름을 입력해주세요!';
+        }
+
+        function renderVoteCards() {
+            const container = document.getElementById('voteCardsContainer');
+            const categories = [
+                ...mvpPositions,
+                { key: 'growth', label: '풋살 성장왕', icon: '🚀' }
+            ];
+            container.innerHTML = categories.map(cat => {
+                const map = (awardsState.votes && awardsState.votes[cat.key]) || {};
+                const entries = Object.entries(map);
+                const total = entries.reduce((sum, [, c]) => sum + Number(c), 0);
+                const buttonsHtml = entries.map(([name]) => `
+                    <button type="button" onclick="castVote('${cat.key}', '${escapeHtml(name)}')" class="btn-chip bg-dino-cream hover:bg-dino-yellowLight border border-dino-brown/20 rounded-xl px-3 py-1.5 font-jua text-xs text-dino-brown">
+                        ${escapeHtml(name)} <span class="text-dino-coral">+1</span>
+                    </button>
+                `).join('');
+
+                return `
+                    <div class="bg-white rounded-3xl p-4 border-2 border-dino-brown/15 shadow-xs space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <div class="font-jua text-base text-dino-brown">${cat.icon} ${cat.label}</div>
+                            <span class="bg-dino-yellowLight text-dino-brown font-jua text-[10px] px-2.5 py-0.5 rounded-full border border-dino-brown/15">
+                                🤫 총 ${total}표 참여!
+                            </span>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <input id="voteInput-${cat.key}" type="text" placeholder="후보 이름 입력" class="flex-1 bg-dino-cream border border-dino-brown/20 rounded-xl px-3 py-2 text-dino-brown outline-none focus:border-dino-yellow">
+                            <button type="button" onclick="submitNewVote('${cat.key}')" class="btn-chip bg-dino-brown text-white font-jua text-xs px-3.5 rounded-xl shrink-0">
+                                투표
+                            </button>
+                        </div>
+                        ${buttonsHtml ? `<div class="flex flex-wrap gap-1.5 pt-1">${buttonsHtml}</div>` : '<p class="text-[11px] text-dino-brown/50">첫 번째 후보를 추천해 투표해보세요!</p>'}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.submitNewVote = function(catKey) {
+            const input = document.getElementById(`voteInput-${catKey}`);
+            const name = input.value.trim();
+            if (!name) return showToast('후보 이름을 입력해주세요!', '📝');
+            input.value = '';
+            castVote(catKey, name);
+        };
+
+        window.castVote = function(catKey, name) {
+            if (!awardsState.votes[catKey]) awardsState.votes[catKey] = {};
+            awardsState.votes[catKey][name] = (Number(awardsState.votes[catKey][name]) || 0) + 1;
+            saveAwardsState();
+            renderVoteCards();
+            renderAnnouncedVoteResults();
+            showToast(`"${name}"님에게 소중한 1표 완료!`, '🗳️');
+        };
+
+        window.revealVoteResults = function() {
+            awardsState.votesRevealed = true;
+            if (awardsState.announceStep < 1) awardsState.announceStep = 1;
+            saveAwardsState();
+            renderAnnouncedVoteResults();
+            updateAnnounceVisibility();
+            switchAwardsSubTab('announce');
+            launchConfetti();
+            showToast('회원 투표 결과가 공개되었습니다! 🎉', '🏆');
+        };
+
+        window.resetAllVotes = function() {
+            awardsState.votes = { fixo: {}, ala: {}, pivo: {}, goleiro: {}, growth: {} };
+            awardsState.votesRevealed = false;
+            saveAwardsState();
+            renderVoteCards();
+            renderAnnouncedVoteResults();
+            showToast('투표가 초기화되었습니다.', '↺');
+        };
+
+        function renderAnnouncedVoteResults() {
+            const box = document.getElementById('announcedVoteResults');
+            const categories = [
+                ...mvpPositions,
+                { key: 'growth', label: '풋살 성장왕', icon: '🚀' }
+            ];
+            if (!awardsState.votesRevealed) {
+                box.innerHTML = `
+                    <div class="bg-dino-lavenderLight/60 rounded-2xl p-5 border-2 border-dashed border-dino-lavender text-center space-y-2">
+                        <div class="text-3xl">🎁</div>
+                        <p class="font-jua text-sm text-dino-brown">아직 투표 집계 중이에요!</p>
+                        <button type="button" onclick="revealVoteResults()" class="btn-chip bg-dino-coral text-white font-jua text-xs px-4 py-2 rounded-xl mt-1">
+                            지금 바로 결과 공개하기
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            box.innerHTML = categories.map(cat => {
+                const map = (awardsState.votes && awardsState.votes[cat.key]) || {};
+                const sorted = Object.entries(map).sort((a, b) => Number(b[1]) - Number(a[1]));
+                if (sorted.length === 0) {
+                    return `<div class="bg-dino-cream rounded-2xl p-3 flex items-center justify-between border border-dino-brown/10">
+                        <span class="font-jua text-xs text-dino-brown">${cat.icon} ${cat.label}</span>
+                        <span class="text-xs text-dino-brown/50">투표 없음</span>
+                    </div>`;
+                }
+                const [winner, count] = sorted[0];
+                return `
+                    <div class="bg-dino-cream rounded-2xl p-3 flex items-center justify-between border border-dino-brown/15">
+                        <span class="font-jua text-xs text-dino-brown/80">${cat.icon} ${cat.label}</span>
+                        <span class="font-jua text-sm text-[#1B4332]">👑 ${escapeHtml(winner)} <span class="text-dino-coral text-xs">(${count}표)</span></span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateAnnounceVisibility() {
+            const step = Number(awardsState.announceStep) || 0;
+            document.getElementById('announceProgressBadge').textContent = `${step} / 5 공개됨`;
+            document.getElementById('announceEmptyNotice').classList.toggle('hidden', step > 0);
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`announce-step-${i}`).classList.toggle('hidden', i > step);
+            }
+            const nextBtn = document.getElementById('nextAnnounceBtn');
+            if (step >= 5) {
+                nextBtn.textContent = '모든 시상 공개 완료! 🎉';
+            } else {
+                nextBtn.textContent = `NEXT 다음 수상자 공개! (${step}/5) ▶`;
+            }
+        }
+
+        window.nextAnnounceStep = function() {
+            if (awardsState.announceStep < 5) {
+                awardsState.announceStep += 1;
+                if (awardsState.announceStep === 1 && !awardsState.votesRevealed) {
+                    awardsState.votesRevealed = true;
+                    renderAnnouncedVoteResults();
+                }
+                saveAwardsState();
+                updateAnnounceVisibility();
+                launchConfetti();
+                window.scrollTo({ top: 180, behavior: 'smooth' });
+            } else {
+                launchConfetti();
+                showToast('모든 시상이 공개되었습니다! 🥳', '🏆');
+            }
+        };
+
+        window.resetAnnounceStep = function() {
+            awardsState.announceStep = 0;
+            saveAwardsState();
+            updateAnnounceVisibility();
+            showToast('발표 화면을 처음 상태로 가렸어요.', '🙈');
+        };
+
+        function renderAttendancePodium() {
+            const list = awardsState.attendanceTop3 || [];
+            const first = list.find(x => x.rank === 1) || { rank: 1, name: '정수연', count: 32 };
+            const second = list.find(x => x.rank === 2) || { rank: 2, name: '정재은', count: 28 };
+            const third = list.find(x => x.rank === 3) || { rank: 3, name: '강유림', count: 25 };
+
+            document.getElementById('attendancePodium').innerHTML = `
+                <div class="flex flex-col items-center flex-1">
+                    <span class="text-lg">🥈</span>
+                    <span class="font-jua text-xs text-dino-brown">${escapeHtml(second.name)}</span>
+                    <span class="text-[10px] text-dino-brown/60 mb-1">${second.count}회</span>
+                    <div class="w-full h-16 bg-white rounded-t-2xl border-2 border-b-0 border-dino-brown/15 flex items-center justify-center font-jua text-lg text-dino-brown/60">2</div>
+                </div>
+                <div class="flex flex-col items-center flex-1">
+                    <span class="text-2xl">👑</span>
+                    <span class="font-jua text-sm text-[#1B4332]">${escapeHtml(first.name)}</span>
+                    <span class="text-[11px] font-bold text-dino-coral mb-1">${first.count}회</span>
+                    <div class="w-full h-24 bg-dino-yellow rounded-t-2xl border-2 border-b-0 border-dino-brown/20 flex items-center justify-center font-jua text-2xl text-dino-brown shadow-inner">1</div>
+                </div>
+                <div class="flex flex-col items-center flex-1">
+                    <span class="text-lg">🥉</span>
+                    <span class="font-jua text-xs text-dino-brown">${escapeHtml(third.name)}</span>
+                    <span class="text-[10px] text-dino-brown/60 mb-1">${third.count}회</span>
+                    <div class="w-full h-12 bg-white rounded-t-2xl border-2 border-b-0 border-dino-brown/15 flex items-center justify-center font-jua text-base text-dino-brown/60">3</div>
+                </div>
+            `;
+        }
+
+        window.toggleAttendanceEdit = function() {
+            const box = document.getElementById('attendanceEditBox');
+            const isHidden = box.classList.contains('hidden');
+            box.classList.toggle('hidden', !isHidden);
+            if (isHidden) {
+                document.getElementById('attendanceEditInputs').innerHTML = awardsState.attendanceTop3.map((a, i) => `
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-jua text-xs w-8">${a.rank}위</span>
+                        <input id="attName-${i}" type="text" value="${escapeHtml(a.name)}" class="flex-1 bg-dino-cream border border-dino-brown/20 rounded-lg px-2 py-1 text-xs">
+                        <input id="attCount-${i}" type="number" value="${a.count}" class="w-16 bg-dino-cream border border-dino-brown/20 rounded-lg px-2 py-1 text-xs">
+                    </div>
+                `).join('');
+            }
+        };
+
+        window.saveAttendanceEdit = function() {
+            awardsState.attendanceTop3 = awardsState.attendanceTop3.map((a, i) => ({
+                rank: a.rank,
+                name: document.getElementById(`attName-${i}`).value.trim() || a.name,
+                count: Number(document.getElementById(`attCount-${i}`).value) || 0
+            }));
+            saveAwardsState();
+            renderAttendancePodium();
+            document.getElementById('attendanceEditBox').classList.add('hidden');
+            showToast('출석왕 시상대가 수정되었어요!', '✏️');
+        };
+
+        window.saveDevWinnerName = function() {
+            const input = document.getElementById('devWinnerInput');
+            const name = input.value.trim();
+            if (!name) return showToast('수상자 이름을 입력해주세요!', '📝');
+            awardsState.devWinnerName = name;
+            saveAwardsState();
+            document.getElementById('devWinnerNameDisplay').textContent = name;
+            input.value = '';
+            input.placeholder = '비밀로 저장 완료! (수정 시 새로 입력)';
+            showToast('비밀로 저장 완료! 선물상자를 눌러 공개하세요 🎁', '🤫');
+        };
+
+        window.revealDevWinner = function() {
+            if (!awardsState.devWinnerName) {
+                return showToast('아래에서 발전왕 이름을 먼저 비밀 저장해주세요!', '🎁');
+            }
+            document.getElementById('devBlindCard').classList.add('hidden');
+            document.getElementById('devRevealedCard').classList.remove('hidden');
+            launchConfetti();
+        };
+
+        window.hideDevWinner = function() {
+            document.getElementById('devRevealedCard').classList.add('hidden');
+            document.getElementById('devBlindCard').classList.remove('hidden');
+        };
+
+        window.sendClap = function(key) {
+            awardsState.claps[key] = (Number(awardsState.claps[key]) || 0) + 1;
+            saveAwardsState();
+            updateClapCounts();
+        };
+
+        function updateClapCounts() {
+            ['rookie', 'farewellCry', 'farewellCheer'].forEach(k => {
+                const el = document.getElementById(`clapCount-${k}`);
+                if (el) el.textContent = awardsState.claps[k] || 0;
+            });
+        }
+
+        window.goWriteToFarewell = function() {
+            document.getElementById('recipientInput').value = '신혜리, 장해든, 윤혜민';
+            switchTab('write');
+            document.getElementById('messageInput').focus();
+        };
+
+        // ==========================================
+        // TAB 2 & 3: 마음 우체통 & 쪽지 쓰기
+        // ==========================================
+        function renderFormSelectors() {
+            document.getElementById('badgeSelector').innerHTML = BADGES.map(b => `
+                <button type="button" onclick="selectBadge('${b}')" class="btn-chip text-xs font-jua px-2.5 py-1.5 rounded-full border ${selectedBadge === b ? 'bg-dino-brown text-white border-dino-brown' : 'bg-dino-cream text-dino-brown border-dino-brown/15'}">${b}</button>
+            `).join('');
+            document.getElementById('stampSelector').innerHTML = STAMPS.map(s => `
+                <button type="button" onclick="selectStamp('${s}')" class="btn-chip w-9 h-9 rounded-xl border text-lg ${selectedStamp === s ? 'bg-dino-yellow border-dino-brown' : 'bg-dino-cream border-dino-brown/15'}">${s}</button>
+            `).join('');
+            document.getElementById('colorSelector').innerHTML = NOTE_COLORS.map(c => `
+                <button type="button" onclick="selectColor('${c.id}')" class="btn-chip w-9 h-9 rounded-xl border-2 ${c.bg} ${selectedColor === c.id ? 'border-dino-brown scale-105' : 'border-dino-brown/15'}"></button>
+            `).join('');
+        }
+
+        window.selectBadge = function(b) { selectedBadge = b; renderFormSelectors(); };
+        window.selectStamp = function(s) { selectedStamp = s; renderFormSelectors(); };
+        window.selectColor = function(id) { selectedColor = id; renderFormSelectors(); };
+
+        window.toggleAnonymous = function() {
+            const isAnon = document.getElementById('anonymousCheck').checked;
+            const sender = document.getElementById('senderInput');
+            sender.disabled = isAnon;
+            if (isAnon) sender.value = '';
+            sender.placeholder = isAnon ? '익명의 티라노로 전송됩니다' : '이름 또는 등번호 (예: 10번 재은)';
+        };
+
+        window.submitNote = function() {
+            const recipient = document.getElementById('recipientInput').value.trim() || 'FC 티라노 전체';
+            const message = document.getElementById('messageInput').value.trim();
+            const isAnon = document.getElementById('anonymousCheck').checked;
+            const sender = isAnon ? '익명의 티라노' : (document.getElementById('senderInput').value.trim() || '익명의 티라노');
+
+            if (!message) return showToast('따뜻한 메시지를 한 줄 이상 적어주세요!', '✍️');
+
+            notes.unshift({
+                id: 'note-' + Date.now(),
+                recipient,
+                badge: selectedBadge,
+                message,
+                sender,
+                stamp: selectedStamp,
+                colorId: selectedColor,
+                likes: 0,
+                createdAt: Date.now()
+            });
+            saveNotes();
+            document.getElementById('messageInput').value = '';
+            document.getElementById('recipientInput').value = '';
+            renderBoard();
+            switchTab('board');
+            launchConfetti();
+            showToast('마음 우체통에 쪽지가 등록되었어요! 💌', '✨');
+        };
+
+        function renderBoard() {
+            document.getElementById('noteCountBadge').textContent = `${notes.length}개의 마음`;
+
+            const filters = ['전체', ...BADGES];
+            document.getElementById('boardFilterChips').innerHTML = filters.map(f => `
+                <button type="button" onclick="setFilter('${f}')" class="btn-chip shrink-0 font-jua text-xs px-3 py-1.5 rounded-full border ${activeFilter === f ? 'bg-dino-brown text-white border-dino-brown' : 'bg-white text-dino-brown border-dino-brown/15'}">${f}</button>
+            `).join('');
+
+            const filtered = activeFilter === '전체' ? notes : notes.filter(n => n.badge === activeFilter);
+            const grid = document.getElementById('notesGrid');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="bg-white/90 rounded-3xl p-8 border-2 border-dashed border-dino-brown/20 text-center space-y-2">
+                    <div class="text-4xl">📭</div>
+                    <p class="font-jua text-base text-dino-brown">아직 도착한 쪽지가 없어요</p>
+                    <button type="button" onclick="switchTab('write')" class="btn-chip bg-dino-mint text-[#1B4332] font-jua text-xs px-4 py-2 rounded-xl mt-1">첫 쪽지 쓰러 가기 ✍️</button>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(n => {
+                const colorObj = NOTE_COLORS.find(c => c.id === n.colorId) || NOTE_COLORS[0];
+                return `
+                    <article onclick="openNoteModal('${n.id}')" class="${colorObj.bg} rounded-3xl p-5 border-2 border-dino-brown/15 shadow-sm relative cursor-pointer transition hover:-translate-y-0.5 mt-2">
+                        <div class="washi-tape ${colorObj.tape}"></div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <div>
+                                <span class="inline-block bg-white/85 font-jua text-[10px] px-2.5 py-0.5 rounded-full border border-dino-brown/15 mb-1">${escapeHtml(n.badge)}</span>
+                                <h3 class="font-jua text-base text-dino-brown">To. ${escapeHtml(n.recipient)}</h3>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xl">${escapeHtml(n.stamp)}</span>
+                                <button type="button" onclick="deleteNote(event, '${n.id}')" class="w-6 h-6 rounded-full bg-white/80 hover:bg-dino-coral hover:text-white text-dino-brown/60 text-[10px] font-bold flex items-center justify-center border border-dino-brown/15" title="쪽지 삭제">✕</button>
+                            </div>
+                        </div>
+                        <p class="text-sm text-dino-brown leading-relaxed whitespace-pre-wrap line-clamp-4 mb-3">${escapeHtml(n.message)}</p>
+                        <div class="flex items-center justify-between pt-2 border-t border-dino-brown/10">
+                            <span class="font-jua text-xs text-dino-brown/75">- From. ${escapeHtml(n.sender)}</span>
+                            <button type="button" onclick="likeNote(event, '${n.id}')" class="btn-chip bg-white/90 rounded-full px-2.5 py-1 text-xs font-jua border border-dino-brown/15 flex items-center gap-1">
+                                <span>💖</span>
+                                <span>${n.likes || 0}</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        window.setFilter = function(f) { activeFilter = f; renderBoard(); };
+
+        window.likeNote = function(e, id) {
+            e.stopPropagation();
+            const target = notes.find(n => n.id === id);
+            if (!target) return;
+            target.likes = (Number(target.likes) || 0) + 1;
+            saveNotes();
+            renderBoard();
+        };
+
+        window.deleteNote = function(e, id) {
+            e.stopPropagation();
+            notes = notes.filter(n => n.id !== id);
+            saveNotes();
+            renderBoard();
+            showToast('쪽지가 삭제되었어요.', '🗑️');
+        };
+
+        window.openNoteModal = function(id) {
+            const n = notes.find(x => x.id === id);
+            if (!n) return;
+            const colorObj = NOTE_COLORS.find(c => c.id === n.colorId) || NOTE_COLORS[0];
+            document.getElementById('noteModalCard').className = `w-full max-w-[360px] ${colorObj.bg} rounded-3xl p-6 border-2 border-dino-brown/20 shadow-xl relative animate-pop space-y-4`;
+            document.getElementById('modalBadge').textContent = n.badge;
+            document.getElementById('modalRecipient').textContent = `To. ${n.recipient}`;
+            document.getElementById('modalMessage').textContent = n.message;
+            document.getElementById('modalSender').textContent = `- From. ${n.sender}`;
+            document.getElementById('modalStamp').textContent = n.stamp;
+            document.getElementById('noteModal').classList.remove('hidden');
+        };
+
+        window.closeNoteModal = function(event) {
+            if (!event || event.target.id === 'noteModal') {
+                document.getElementById('noteModal').classList.add('hidden');
+            }
+        };
+
+        // ==========================================
+        // TAB 4: 티라노 알 깨기
+        // ==========================================
+        window.crackEgg = function() {
+            const btn = document.getElementById('dinoEggBtn');
+            const closedSvg = document.getElementById('eggSvgClosed');
+            const crackedSvg = document.getElementById('eggSvgCracked');
+            const crackLine = document.getElementById('eggCrackLine');
+            const spL = document.getElementById('eggSparkleL');
+            const spR = document.getElementById('eggSparkleR');
+
+            // 1단계: 알로 돌아와서 금 가며 흔들리기
+            crackedSvg.classList.add('hidden');
+            closedSvg.classList.remove('hidden');
+            crackLine.classList.remove('opacity-0');
+            spL.classList.add('hidden');
+            spR.classList.add('hidden');
+
+            btn.classList.remove('animate-wobble');
+            void btn.offsetWidth;
+            btn.classList.add('animate-wobble');
+
+            // 2단계: 0.42초 뒤 아기 티라노가 쏙 튀어나오며 토크 주제 공개!
+            clearTimeout(window._eggTimer);
+            window._eggTimer = setTimeout(() => {
+                closedSvg.classList.add('hidden');
+                crackedSvg.classList.remove('hidden');
+                spL.classList.remove('hidden');
+                spR.classList.remove('hidden');
+                const topic = EGG_TOPICS[Math.floor(Math.random() * EGG_TOPICS.length)];
+                document.getElementById('eggTopicText').textContent = topic;
+                launchConfetti();
+            }, 420);
+        };
+
+        // ==========================================
+        // 상단 유틸: 전체 복사, 기록 저장(.txt), 리셋
+        // ==========================================
+        window.copyAllNotes = function() {
+            let text = '🦖🎄 [2026 FC 티라노 마음 나누기 롤링페이퍼] 💌\n\n';
+            notes.forEach((n, i) => {
+                text += `${i + 1}. To. ${n.recipient} (${n.badge})\n"${n.message}"\n- From. ${n.sender} ${n.stamp} (💖 ${n.likes || 0})\n\n`;
+            });
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('롤링페이퍼 전체가 복사되었어요!', '📋');
+        };
+
+        window.downloadFullArchive = function() {
+            const nowStr = new Date().toLocaleString('ko-KR');
+            let text = `🦖🎄 [2026 FC 티라노 송년회 전체 기록] ⚽💌\n저장 일시: ${nowStr}\n`;
+            text += '============================================\n\n';
+            text += '🏆 [1. 연말시상식 결과 요약]\n--------------------------------------------\n';
+            [...mvpPositions, { key: 'growth', label: '풋살 성장왕' }].forEach(cat => {
+                const map = (awardsState.votes && awardsState.votes[cat.key]) || {};
+                const sorted = Object.entries(map).sort((a, b) => Number(b[1]) - Number(a[1]));
+                text += sorted.length === 0
+                    ? `- ${cat.label}: 집계된 투표 없음\n`
+                    : `- ${cat.label}: ${sorted.map(([name, cnt]) => `${name}(${cnt}표)`).join(', ')}\n`;
+            });
+            text += `- 신인상: 정승진, 이소연 (박수 ${awardsState.claps.rookie || 0}회)\n`;
+            text += `- 출석왕 TOP 3: ${awardsState.attendanceTop3.map(a => `${a.rank}위 ${a.name}(${a.count}회)`).join(' / ')}\n`;
+            text += `- 풋살 발전왕: ${awardsState.devWinnerName || '(미입력)'}\n`;
+            text += `- 슬픈이별왕: 신혜리, 장해든, 윤혜민 (가지마요 ${awardsState.claps.farewellCry || 0} / 응원해요 ${awardsState.claps.farewellCheer || 0})\n\n`;
+            text += `💌 [2. 티라노 롤링페이퍼 (총 ${notes.length}개)]\n--------------------------------------------\n\n`;
+            notes.forEach((n, i) => {
+                text += `${i + 1}. To. ${n.recipient} (${n.badge})\n"${n.message}"\n- From. ${n.sender} ${n.stamp} (💖 ${n.likes || 0})\n\n`;
+            });
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '2026_FC티라노_송년회_기록.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('송년회 전체 기록(.txt)이 저장되었어요!', '💾');
+        };
+
+        window.openResetModal = function() {
+            document.getElementById('resetConfirmModal').classList.remove('hidden');
+        };
+        window.closeResetModal = function(event) {
+            if (!event || event.target.id === 'resetConfirmModal') {
+                document.getElementById('resetConfirmModal').classList.add('hidden');
+            }
+        };
+        window.executeFullReset = function() {
+            notes = [];
+            awardsState = createInitialAwards();
+            saveNotes();
+            saveAwardsState();
+            document.getElementById('devRevealedCard').classList.add('hidden');
+            document.getElementById('devBlindCard').classList.remove('hidden');
+            renderBoard();
+            initAwardsUI();
+            closeResetModal();
+            showToast('테스트 데이터가 깨끗하게 리셋되었어요! ✨', '🧹');
+        };
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
