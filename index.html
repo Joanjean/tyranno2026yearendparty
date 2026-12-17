@@ -169,19 +169,19 @@
         <div class="sticky top-0 z-30 bg-[#FFFDF7]/95 backdrop-blur-md px-4 py-2.5 border-b-2 border-[#E63946]/20 flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 shrink-0">
                 <span class="text-base">🎄</span>
-                <span class="font-jua text-xs text-[#1B4332] tracking-wide">FC TYRANNO 2026</span>
+                <span class="font-jua text-xs text-[#1B4332] tracking-wide whitespace-nowrap">FC TYRANNO 2026</span>
                 <span class="text-[10px] text-[#E63946] holiday-twinkle">✨</span>
             </div>
-            <div class="flex items-center gap-1.5">
-                <button type="button" onclick="downloadFullArchive()" class="btn-chip bg-dino-mintLight hover:bg-dino-mint text-[#1B4332] font-jua text-[11px] px-2.5 py-1 rounded-full flex items-center gap-1" title="쪽지와 시상식 결과 전체를 텍스트 파일로 저장">
+            <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="downloadFullArchive()" class="btn-chip bg-dino-mintLight hover:bg-dino-mint text-[#1B4332] font-jua text-[10px] px-2 py-1 rounded-full flex items-center gap-0.5 whitespace-nowrap" title="쪽지와 시상식 결과 전체를 텍스트 파일로 저장">
                     <span>💾</span>
-                    <span>기록 저장</span>
+                    <span>저장</span>
                 </button>
-                <button type="button" onclick="copyAllNotes()" class="btn-chip bg-dino-yellowLight hover:bg-dino-yellow text-dino-brown font-jua text-[11px] px-2.5 py-1 rounded-full flex items-center gap-1" title="롤링페이퍼 전체 복사">
+                <button type="button" onclick="copyAllNotes()" class="btn-chip bg-dino-yellowLight hover:bg-dino-yellow text-dino-brown font-jua text-[10px] px-2 py-1 rounded-full flex items-center gap-0.5 whitespace-nowrap" title="롤링페이퍼 전체 복사">
                     <span>📋</span>
                     <span>복사</span>
                 </button>
-                <button type="button" onclick="openResetModal()" class="btn-chip bg-dino-coralLight hover:bg-dino-coral hover:text-white text-dino-coral font-jua text-[11px] px-2.5 py-1 rounded-full flex items-center gap-1" title="테스트 데이터 초기화">
+                <button type="button" onclick="openResetModal()" class="btn-chip bg-dino-coralLight hover:bg-dino-coral hover:text-white text-dino-coral font-jua text-[10px] px-2 py-1 rounded-full flex items-center gap-0.5 whitespace-nowrap" title="테스트 데이터 초기화">
                     <span>↺</span>
                     <span>리셋</span>
                 </button>
@@ -203,16 +203,13 @@
                     <circle cx="102" cy="48" r="10" fill="#FFFDF7" stroke="#4A3B32" stroke-width="4"/>
                 </svg>
 
-                <!-- 앰블럼 클릭 시 파일 업로드 가능 -->
-                <label class="block w-full h-full rounded-full overflow-hidden border-[4px] border-dino-brown shadow-[0_5px_0_rgba(74,59,50,0.18)] bg-[#1B4332] cursor-pointer relative group">
-                    <img id="emblemImg" src="image_2af8c4.jpg" alt="FC 티라노 앰블럼" onerror="handleEmblemError(this)" class="w-full h-full object-cover">
+                <!-- 앰블럼 고정 (src="" 안의 파일명만 깃허브 파일명으로 수정!) -->
+                <div class="block w-full h-full rounded-full overflow-hidden border-[4px] border-dino-brown shadow-[0_5px_0_rgba(74,59,50,0.18)] bg-[#1B4332] relative">
+                    <img id="emblemImg" src="1797469939956.png" alt="FC 티라노 앰블럼" onerror="handleEmblemError(this)" class="w-full h-full object-cover">
                     <div id="emblemFallback" class="hidden w-full h-full flex flex-col items-center justify-center text-[#F5F0DC] p-2">
                         <span class="text-3xl">🦖</span>
-                        <span class="font-jua text-[10px] leading-tight mt-0.5">사진 넣기<br>(클릭/Ctrl+V)</span>
                     </div>
-                    <input type="file" accept="image/*" onchange="handleEmblemUpload(event)" class="hidden">
-                </label>
-                <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-dino-yellow border-2 border-dino-brown flex items-center justify-center text-xs shadow-sm pointer-events-none">📷</span>
+                </div>
             </div>
 
             <h1 class="font-jua text-[26px] text-dino-brown leading-tight drop-shadow-[0_2px_0_#FFE082]">
@@ -387,8 +384,8 @@
 
                             <!-- 비밀 입력창 (저장 후 이름 비노출) -->
                             <div class="mt-3 flex gap-1.5">
-                                <input id="devWinnerInput" type="text" placeholder="발전왕 수상자 이름 입력" class="flex-1 bg-white border border-dino-brown/20 rounded-xl px-3 py-2 text-dino-brown outline-none focus:border-dino-sky">
-                                <button type="button" onclick="saveDevWinnerName()" class="btn-chip bg-dino-brown text-white font-jua text-xs px-3.5 rounded-xl shrink-0">
+                                <input id="devWinnerInput" type="text" placeholder="발전왕 수상자 이름 입력" class="flex-1 min-w-0 bg-white border border-dino-brown/20 rounded-xl px-3 py-2 text-dino-brown outline-none focus:border-dino-sky">
+                                <button type="button" onclick="saveDevWinnerName()" class="btn-chip bg-dino-brown text-white font-jua text-xs px-3.5 rounded-xl shrink-0 whitespace-nowrap">
                                     비밀 저장
                                 </button>
                             </div>
@@ -906,8 +903,8 @@
                             </span>
                         </div>
                         <div class="flex gap-1.5">
-                            <input id="voteInput-${cat.key}" type="text" placeholder="후보 이름 입력" class="flex-1 bg-dino-cream border border-dino-brown/20 rounded-xl px-3 py-2 text-dino-brown outline-none focus:border-dino-yellow">
-                            <button type="button" onclick="submitNewVote('${cat.key}')" class="btn-chip bg-dino-brown text-white font-jua text-xs px-3.5 rounded-xl shrink-0">
+                            <input id="voteInput-${cat.key}" type="text" placeholder="후보 이름 입력" class="flex-1 min-w-0 bg-dino-cream border border-dino-brown/20 rounded-xl px-3 py-2 text-dino-brown outline-none focus:border-dino-yellow">
+                            <button type="button" onclick="submitNewVote('${cat.key}')" class="btn-chip bg-dino-brown text-white font-jua text-xs px-3.5 rounded-xl shrink-0 whitespace-nowrap">
                                 투표
                             </button>
                         </div>
